@@ -6,243 +6,403 @@
 <title>repoxray — RepoXRay</title>
 <style>
   :root {
-    --bg: #070b14;
-    --panel: #0e1628;
-    --panel-2: #131e36;
-    --border: #1e2d4d;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --cyan: #38bdf8;
-    --indigo: #818cf8;
-    --emerald: #34d399;
-    --amber: #fbbf24;
-    --rose: #fb7185;
+    --bg: #09090b;
+    --surface: #111113;
+    --surface-2: #18181b;
+    --border: #27272a;
+    --border-strong: #3f3f46;
+    --text: #fafafa;
+    --text-2: #a1a1aa;
+    --text-3: #71717a;
+    --accent: #f97316;
+    --accent-dim: rgba(249, 115, 22, 0.14);
+    --ok: #22c55e;
+    --warn: #eab308;
+    --danger: #ef4444;
+    --mono: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, monospace;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
-  body {
+  html, body {
     margin: 0;
-    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+    padding: 0;
     background: var(--bg);
     color: var(--text);
-    height: 100vh;
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
   }
+  /* Top Navigation Bar */
   header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(9, 9, 11, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    height: 52px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
-    padding: 10px 18px;
-    background: var(--panel);
-    border-bottom: 1px solid var(--border);
-    flex-wrap: wrap;
+    gap: 16px;
   }
   .brand {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-weight: 800;
-    font-size: 16px;
-    letter-spacing: -0.02em;
-  }
-  .brand-pill {
-    background: linear-gradient(90deg, var(--cyan), var(--indigo));
-    color: #04101f;
-    padding: 3px 9px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 800;
-  }
-  .stats {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    font-size: 12px;
-  }
-  .stat {
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 5px 10px;
-    color: var(--muted);
-  }
-  .stat b { color: var(--text); font-weight: 700; }
-  .stat.good b { color: var(--emerald); }
-  .controls {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  input[type="search"], select {
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 6px 10px;
-    font-size: 12px;
-    outline: none;
-  }
-  input[type="search"]:focus, select:focus { border-color: var(--cyan); }
-  button {
-    background: var(--panel-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 6px 11px;
-    font-size: 12px;
     font-weight: 600;
-    cursor: pointer;
-    transition: border-color .15s, background .15s;
-  }
-  button:hover { border-color: var(--cyan); background: #182747; }
-  button.primary {
-    background: linear-gradient(90deg, #0284c7, #4f46e5);
-    border-color: transparent;
-    color: #fff;
-  }
-  button.primary:hover { filter: brightness(1.1); }
-  main {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 300px 1fr 340px;
-    min-height: 0;
-  }
-  @media (max-width: 1020px) {
-    main { grid-template-columns: 1fr; overflow-y: auto; }
-    body { overflow: auto; height: auto; }
-    .graph-wrap { height: 480px; }
-  }
-  aside {
-    background: var(--panel);
-    border-right: 1px solid var(--border);
-    padding: 14px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  aside.right {
-    border-right: none;
-    border-left: 1px solid var(--border);
-  }
-  h3 {
-    margin: 0 0 8px 0;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-  }
-  .budget-bar {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    height: 10px;
-    overflow: hidden;
-    margin: 8px 0 6px;
-  }
-  .budget-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--emerald), var(--cyan), var(--amber), var(--rose));
-    transition: width .25s ease;
-  }
-  .row-item {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding: 8px 9px;
-    border-radius: 8px;
-    background: var(--panel-2);
-    border: 1px solid transparent;
-    cursor: pointer;
-    margin-bottom: 6px;
-    font-size: 12px;
-  }
-  .row-item:hover, .row-item.active { border-color: var(--cyan); }
-  .row-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    align-items: center;
-  }
-  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-  .path {
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-    font-size: 11.5px;
-    color: #f8fafc;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    letter-spacing: -0.02em;
     white-space: nowrap;
   }
-  .sub { font-size: 11px; color: var(--muted); }
-  .heat-bar {
-    height: 5px;
-    border-radius: 4px;
-    background: #1e293b;
-    overflow: hidden;
-    margin-top: 4px;
+  .mark {
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    border-radius: 5px;
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
   }
-  .heat-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--indigo)); }
-  .graph-wrap {
+  .sep { color: var(--border-strong); }
+  .repo-name { font-family: var(--mono); font-size: 13px; color: var(--text); }
+
+  .tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 3px;
+    border-radius: 7px;
+  }
+  .tab {
+    border: none;
+    background: transparent;
+    color: var(--text-2);
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color .12s, background .12s;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active {
+    background: var(--surface-2);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  select, input[type="search"] {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-family: var(--sans);
+    outline: none;
+  }
+  select:focus, input[type="search"]:focus { border-color: var(--border-strong); }
+  .btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+  .btn-accent {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+    font-weight: 600;
+  }
+  .btn-accent:hover { background: #e4e4e7; border-color: #e4e4e7; }
+
+  /* Layout Containers */
+  .view { display: none; flex: 1; }
+  .view.active { display: block; }
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 960px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--surface);
+    padding: 14px 16px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--text-2);
+    margin-top: 3px;
+  }
+  .kpi-val.ok { color: var(--ok); }
+  .kpi-val.accent { color: var(--accent); }
+
+  /* Two-Column Audit Grid */
+  .audit-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1020px) {
+    .audit-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .card-body { padding: 14px; }
+
+  /* Segmented Stacked Bar */
+  .stack-bar {
+    display: flex;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--surface-2);
+    gap: 1px;
+    margin-bottom: 12px;
+  }
+  .folder-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .folder-row {
+    display: grid;
+    grid-template-columns: 12px 1fr auto auto;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .swatch { width: 8px; height: 8px; border-radius: 2px; }
+  .mono { font-family: var(--mono); }
+  .muted { color: var(--text-2); }
+  .dim { color: var(--text-3); }
+
+  /* Budget Meter */
+  .meter {
+    height: 6px;
+    background: var(--surface-2);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 10px 0 8px;
+  }
+  .meter-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width .2s ease;
+  }
+  .meter-fill.ok { background: var(--ok); }
+  .meter-fill.danger { background: var(--danger); }
+
+  /* Token Table */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+  th:hover { color: var(--text); }
+  td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #1c1c20;
+    vertical-align: middle;
+  }
+  tr:hover td { background: var(--surface-2); }
+  tr.excluded td { opacity: 0.38; text-decoration: line-through; }
+  .num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+  .bar-cell { width: 96px; }
+  .mini-bar {
+    height: 4px;
+    background: var(--surface-2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .mini-bar > div { height: 100%; background: var(--accent); }
+  .pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    background: var(--bg);
+  }
+  .pill.entry { border-color: rgba(34, 197, 94, 0.45); color: var(--ok); }
+
+  /* Reading Order */
+  .step-item {
+    display: flex;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid #1c1c20;
+    cursor: pointer;
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-2);
+    flex-shrink: 0;
+  }
+  .step-item:hover .step-num { border-color: var(--accent); color: var(--accent); }
+
+  /* Graph View */
+  .graph-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    height: calc(100vh - 52px);
+  }
+  @media (max-width: 960px) {
+    .graph-layout { grid-template-columns: 1fr; height: auto; }
+    .graph-stage { height: 520px; }
+  }
+  .graph-stage {
     position: relative;
-    background: radial-gradient(circle at 50% 45%, #0f1b33 0%, #070b14 75%);
+    background:
+      radial-gradient(#27272a 1px, transparent 1px) 0 0 / 22px 22px,
+      var(--bg);
     overflow: hidden;
   }
   canvas { width: 100%; height: 100%; display: block; cursor: grab; }
   canvas:active { cursor: grabbing; }
-  .legend {
+  .graph-toolbar {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    display: flex;
+    gap: 8px;
+  }
+  .graph-hint {
     position: absolute;
     left: 14px;
     bottom: 14px;
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    background: rgba(14, 22, 40, 0.88);
-    border: 1px solid var(--border);
-    padding: 6px 10px;
-    border-radius: 8px;
     font-size: 11px;
-    color: var(--muted);
-    pointer-events: none;
-  }
-  .dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    margin-right: 4px;
-  }
-  .hint {
-    position: absolute;
-    right: 14px;
-    bottom: 14px;
-    background: rgba(14, 22, 40, 0.85);
+    color: var(--text-3);
+    background: rgba(9, 9, 11, 0.88);
     border: 1px solid var(--border);
-    padding: 5px 10px;
-    border-radius: 8px;
-    font-size: 11px;
-    color: var(--muted);
-    pointer-events: none;
+    padding: 4px 9px;
+    border-radius: 5px;
   }
-  .chip-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+  .inspector {
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .chip-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
   .chip {
+    font-family: var(--mono);
     font-size: 11px;
     padding: 2px 7px;
-    border-radius: 6px;
-    background: #0b1326;
-    border: 1px solid var(--border);
-    color: #cbd5e1;
-  }
-  textarea {
-    width: 100%;
-    height: 170px;
+    border-radius: 4px;
     background: var(--bg);
-    color: #cbd5e1;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px;
-    font-size: 11px;
+    color: var(--text-2);
+  }
+
+  /* LLM Map View */
+  .code-box {
+    width: 100%;
+    min-height: 62vh;
+    background: var(--bg);
+    color: #d4d4d8;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.55;
     resize: vertical;
   }
 </style>
@@ -250,167 +410,353 @@
 <body>
 <header>
   <div class="brand">
-    <span class="brand-pill">RepoXRay</span>
-    <span id="repoTitle">repoxray</span>
+    <span class="mark">XR</span>
+    <span>RepoXRay</span>
+    <span class="sep">/</span>
+    <span class="repo-name">repoxray</span>
   </div>
-  <div class="stats" id="topStats"></div>
-  <div class="controls">
-    <input id="searchInput" type="search" placeholder="Filter files or symbols..." />
-    <select id="ctxSelect" title="LLM Context Window">
-      <option value="128000">128K Context</option>
-      <option value="200000" selected>200K Context</option>
-      <option value="1000000">1M Context</option>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="audit">Token Audit</button>
+    <button class="tab" data-tab="graph">Architecture Graph</button>
+    <button class="tab" data-tab="map">Compressed LLM Map</button>
+  </div>
+
+  <div class="actions">
+    <select id="modelSelect" title="Target LLM Model & Context Window">
+      <option value="200000|3.0">Claude Sonnet (200K · $3/1M)</option>
+      <option value="200000|15.0">Claude Opus (200K · $15/1M)</option>
+      <option value="128000|2.5">GPT-4o (128K · $2.5/1M)</option>
+      <option value="1000000|1.25">Gemini Pro (1M · $1.25/1M)</option>
     </select>
-    <button id="resetViewBtn">Reset View</button>
-    <button id="copyMapBtn" class="primary">Copy LLM Map</button>
+    <button class="btn btn-accent" id="copyMapTop">Copy LLM Map</button>
   </div>
 </header>
 
-<main>
-  <aside>
-    <section>
-      <h3>LLM Context Budget</h3>
-      <div class="sub" id="budgetText"></div>
-      <div class="budget-bar"><div class="budget-fill" id="budgetFill"></div></div>
-      <div class="sub" id="compressText"></div>
-    </section>
+<!-- VIEW 1: TOKEN AUDIT CENTER -->
+<section class="view active" id="view-audit">
+  <div class="container">
+    <div class="kpi-grid" id="kpiGrid"></div>
 
-    <section>
-      <h3>Start Here (Reading Order)</h3>
-      <div id="readingList"></div>
-    </section>
+    <div class="audit-grid">
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">File Token Consumption Table <span class="dim" id="selectedCount"></span></span>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input id="tableFilter" type="search" placeholder="Filter path or language..." />
+              <button class="btn" id="toggleAllBtn">Reset Selection</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:32px" title="Include in simulated context">Inc</th>
+                  <th data-sort="id">File Path</th>
+                  <th data-sort="language">Lang</th>
+                  <th data-sort="lines" class="num">Lines</th>
+                  <th data-sort="tokens" class="num">Tokens</th>
+                  <th data-sort="token_share" class="num">Share</th>
+                  <th class="bar-cell">Weight</th>
+                  <th data-sort="in_degree" class="num">In-Deps</th>
+                </tr>
+              </thead>
+              <tbody id="fileTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
 
-    <section>
-      <h3>Token Heatmap by Folder</h3>
-      <div id="folderList"></div>
-    </section>
-  </aside>
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Context Window &amp; Cost Simulator</span>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;font-size:12px">
+              <span class="muted">Selected files load</span>
+              <span class="mono" id="ctxPctLabel">0%</span>
+            </div>
+            <div class="meter"><div class="meter-fill" id="ctxMeter"></div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px">
+                <div class="dim" style="font-size:11px">1x Context Load</div>
+                <div class="mono" style="font-size:15px;font-weight:600;margin-top:3px" id="costOnce">$0.000</div>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px">
+                <div class="dim" style="font-size:11px">50-Turn Session</div>
+                <div class="mono" style="font-size:15px;font-weight:600;margin-top:3px;color:var(--accent)" id="costSession">$0.00</div>
+              </div>
+            </div>
+            <div class="dim" style="font-size:11.5px;margin-top:10px" id="mapSavingNote"></div>
+          </div>
+        </div>
 
-  <section class="graph-wrap">
-    <canvas id="graphCanvas"></canvas>
-    <div class="legend" id="langLegend"></div>
-    <div class="hint">Drag nodes · Scroll to zoom · Click a file to inspect</div>
-  </section>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Token Share by Folder</span>
+          </div>
+          <div class="card-body">
+            <div class="stack-bar" id="folderStack"></div>
+            <div class="folder-list" id="folderList"></div>
+          </div>
+        </div>
 
-  <aside class="right">
-    <section id="inspector">
-      <h3>File Inspector</h3>
-      <div class="sub">Click any node in the graph or reading list to inspect classes, functions, token cost, and dependencies.</div>
-    </section>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Start Here (Reading Order)</span>
+          </div>
+          <div class="card-body" style="padding-top:4px;padding-bottom:4px" id="readingOrder"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section>
-      <h3>Compressed AI Context Map</h3>
-      <textarea id="llmMapBox" class="mono" readonly></textarea>
-    </section>
-  </aside>
-</main>
+<!-- VIEW 2: ARCHITECTURE GRAPH -->
+<section class="view" id="view-graph">
+  <div class="graph-layout">
+    <div class="graph-stage">
+      <canvas id="graphCanvas"></canvas>
+      <div class="graph-toolbar">
+        <input id="graphSearch" type="search" placeholder="Search node, class, fn..." />
+        <button class="btn" id="resetCamBtn">Reset Camera</button>
+      </div>
+      <div class="graph-hint">Drag nodes · Scroll to zoom · Click box to inspect dependencies</div>
+    </div>
+    <aside class="inspector" id="inspectorPanel">
+      <div class="card-title" style="margin-bottom:8px">Node Inspector</div>
+      <div class="muted">Click any module box in the graph to inspect incoming/outgoing dependencies, classes, functions, and token cost.</div>
+    </aside>
+  </div>
+</section>
+
+<!-- VIEW 3: COMPRESSED LLM MAP -->
+<section class="view" id="view-map">
+  <div class="container">
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Compressed AI Context Map <span class="mono" style="color:var(--ok);margin-left:8px" id="mapBadge"></span></span>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="downloadMapBtn">Download .md</button>
+          <button class="btn btn-accent" id="copyMapBtn">Copy to Clipboard</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <textarea id="llmMapText" class="code-box" readonly></textarea>
+      </div>
+    </div>
+  </div>
+</section>
 
 <script>
-const REPORT = {"repo_name": "repoxray", "summary": {"total_files": 15, "total_lines": 2473, "total_tokens": 22885, "total_edges": 8, "llm_map_tokens": 573, "compression_pct": 97.5}, "languages": [{"name": "Python", "tokens": 11838, "files": 8, "share": 51.7}, {"name": "HTML", "tokens": 7231, "files": 1, "share": 31.6}, {"name": "Markdown", "tokens": 3142, "files": 4, "share": 13.7}, {"name": "TOML", "tokens": 477, "files": 1, "share": 2.1}, {"name": "YAML", "tokens": 197, "files": 1, "share": 0.9}], "folders": [{"name": "src", "tokens": 11129, "files": 7, "share": 48.6}, {"name": "docs", "tokens": 7231, "files": 1, "share": 31.6}, {"name": "(root)", "tokens": 3619, "files": 5, "share": 15.8}, {"name": "tests", "tokens": 709, "files": 1, "share": 3.1}, {"name": ".github", "tokens": 197, "files": 1, "share": 0.9}], "reading_order": [{"step": 1, "path": "src/repoxray/cli.py", "language": "Python", "tokens": 1013, "reason": "Entrypoint · Imported by 2 file(s) · Orchestrates 2 module(s)"}, {"step": 2, "path": "tests/test_repoxray.py", "language": "Python", "tokens": 709, "reason": "Entrypoint · Orchestrates 3 module(s)"}, {"step": 3, "path": "src/repoxray/parsers.py", "language": "Python", "tokens": 1389, "reason": "Entrypoint · Imported by 1 file(s)"}, {"step": 4, "path": "README.md", "language": "Markdown", "tokens": 1591, "reason": "Project overview"}, {"step": 5, "path": "src/repoxray/__main__.py", "language": "Python", "tokens": 33, "reason": "Entrypoint · Orchestrates 1 module(s)"}, {"step": 6, "path": "src/repoxray/analyzer.py", "language": "Python", "tokens": 2523, "reason": "Imported by 2 file(s) · Orchestrates 2 module(s)"}, {"step": 7, "path": "src/repoxray/html_renderer.py", "language": "Python", "tokens": 5008, "reason": "Imported by 2 file(s)"}, {"step": 8, "path": "src/repoxray/scanner.py", "language": "Python", "tokens": 1125, "reason": "Imported by 1 file(s)"}], "nodes": [{"id": "AI_SETUP.md", "label": "AI_SETUP.md", "folder": "(root)", "language": "Markdown", "lines": 64, "tokens": 593, "token_share": 2.59, "classes": [], "functions": [], "imports": [], "in_degree": 0, "out_degree": 0, "is_entrypoint": false}, {"id": "CONTRIBUTING.md", "label": "CONTRIBUTING.md", "folder": "(root)", "language": "Markdown", "lines": 19, "tokens": 189, "token_share": 0.83, "classes": [], "functions": [], "imports": [], "in_degree": 0, "out_degree": 0, "is_entrypoint": false}, {"id": "LAUNCH_KIT.md", "label": "LAUNCH_KIT.md", "folder": "(root)", "language": "Markdown", "lines": 52, "tokens": 769, "token_share": 3.36, "classes": [], "functions": [], "imports": [], "in_degree": 0, "out_degree": 0, "is_entrypoint": false}, {"id": "README.md", "label": "README.md", "folder": "(root)", "language": "Markdown", "lines": 144, "tokens": 1591, "token_share": 6.95, "classes": [], "functions": [], "imports": [], "in_degree": 0, "out_degree": 0, "is_entrypoint": false}, {"id": "pyproject.toml", "label": "pyproject.toml", "folder": "(root)", "language": "TOML", "lines": 71, "tokens": 477, "token_share": 2.08, "classes": [], "functions": [], "imports": [], "in_degree": 0, "out_degree": 0, "is_entrypoint": false}, {"id": ".github/workflows/ci.yml", "label": "ci.yml", "folder": ".github", "language": "YAML", "lines": 36, "tokens": 197, "token_share": 0.86, "classes": [], "functions": [], "imports": [], "in_degree": 0, "out_degree": 0, "is_entrypoint": false}, {"id": "docs/index.html", "label": "index.html", "folder": "docs", "language": "HTML", "lines": 630, "tokens": 7231, "token_share": 31.6, "classes": [], "functions": ["langColor", "fmt", "updateBudget", "resize", "screenToWorld", "selectNode", "stepPhysics", "matchesFilter", "draw"], "imports": [], "in_degree": 0, "out_degree": 0, "is_entrypoint": false}, {"id": "src/repoxray/__init__.py", "label": "__init__.py", "folder": "src", "language": "Python", "lines": 4, "tokens": 38, "token_share": 0.17, "classes": [], "functions": [], "imports": [], "in_degree": 0, "out_degree": 0, "is_entrypoint": false}, {"id": "src/repoxray/__main__.py", "label": "__main__.py", "folder": "src", "language": "Python", "lines": 6, "tokens": 33, "token_share": 0.14, "classes": [], "functions": [], "imports": [".cli"], "in_degree": 0, "out_degree": 1, "is_entrypoint": true}, {"id": "src/repoxray/analyzer.py", "label": "analyzer.py", "folder": "src", "language": "Python", "lines": 267, "tokens": 2523, "token_share": 11.02, "classes": [], "functions": ["_build_module_index", "_resolve_import", "analyze_repository", "build_llm_map"], "imports": ["__future__", "collections", "pathlib", "typing", ".parsers", ".scanner"], "in_degree": 2, "out_degree": 2, "is_entrypoint": false}, {"id": "src/repoxray/cli.py", "label": "cli.py", "folder": "src", "language": "Python", "lines": 128, "tokens": 1013, "token_share": 4.43, "classes": [], "functions": ["_is_git_url", "_clone_temp", "build_parser", "main"], "imports": ["__future__", "argparse", "json", "shutil", "subprocess", "sys", "tempfile", "webbrowser", "pathlib", ".__version__", ".analyzer", ".html_renderer"], "in_degree": 2, "out_degree": 2, "is_entrypoint": true}, {"id": "src/repoxray/html_renderer.py", "label": "html_renderer.py", "folder": "src", "language": "Python", "lines": 646, "tokens": 5008, "token_share": 21.88, "classes": [], "functions": ["render_html"], "imports": ["__future__", "html", "json", "typing"], "in_degree": 2, "out_degree": 0, "is_entrypoint": false}, {"id": "src/repoxray/parsers.py", "label": "parsers.py", "folder": "src", "language": "Python", "lines": 149, "tokens": 1389, "token_share": 6.07, "classes": ["ParsedFile"], "functions": ["_parse_python", "_parse_js_ts", "_parse_go", "_parse_rust", "parse_file"], "imports": ["__future__", "ast", "re", "dataclasses"], "in_degree": 1, "out_degree": 0, "is_entrypoint": true}, {"id": "src/repoxray/scanner.py", "label": "scanner.py", "folder": "src", "language": "Python", "lines": 179, "tokens": 1125, "token_share": 4.92, "classes": ["ScannedFile"], "functions": ["estimate_tokens", "detect_language", "_is_likely_binary", "scan_repository"], "imports": ["__future__", "os", "dataclasses", "pathlib"], "in_degree": 1, "out_degree": 0, "is_entrypoint": false}, {"id": "tests/test_repoxray.py", "label": "test_repoxray.py", "folder": "tests", "language": "Python", "lines": 78, "tokens": 709, "token_share": 3.1, "classes": [], "functions": ["_make_sample_repo", "test_analyze_repository_graph_and_tokens", "test_html_renderer_embeds_data", "test_cli_html_json_and_llm_map"], "imports": ["__future__", "json", "pathlib", "repoxray.analyzer", "repoxray.cli", "repoxray.html_renderer"], "in_degree": 0, "out_degree": 3, "is_entrypoint": true}], "edges": [{"source": "src/repoxray/__main__.py", "target": "src/repoxray/cli.py"}, {"source": "src/repoxray/analyzer.py", "target": "src/repoxray/parsers.py"}, {"source": "src/repoxray/analyzer.py", "target": "src/repoxray/scanner.py"}, {"source": "src/repoxray/cli.py", "target": "src/repoxray/analyzer.py"}, {"source": "src/repoxray/cli.py", "target": "src/repoxray/html_renderer.py"}, {"source": "tests/test_repoxray.py", "target": "src/repoxray/analyzer.py"}, {"source": "tests/test_repoxray.py", "target": "src/repoxray/cli.py"}, {"source": "tests/test_repoxray.py", "target": "src/repoxray/html_renderer.py"}], "llm_map": "# RepoXRay Compressed Map: repoxray\nFiles: 15 | Full repo: ~22,885 tokens | Internal edges: 8\n\n## Recommended Reading Order\n1. `src/repoxray/cli.py` — Entrypoint · Imported by 2 file(s) · Orchestrates 2 module(s) (~1,013 tok)\n2. `tests/test_repoxray.py` — Entrypoint · Orchestrates 3 module(s) (~709 tok)\n3. `src/repoxray/parsers.py` — Entrypoint · Imported by 1 file(s) (~1,389 tok)\n4. `README.md` — Project overview (~1,591 tok)\n5. `src/repoxray/__main__.py` — Entrypoint · Orchestrates 1 module(s) (~33 tok)\n6. `src/repoxray/analyzer.py` — Imported by 2 file(s) · Orchestrates 2 module(s) (~2,523 tok)\n\n## Module Signatures & Dependencies\n- `src/repoxray/html_renderer.py` (Python, 646L, ~5008 tok) | fns: render_html\n- `src/repoxray/analyzer.py` (Python, 267L, ~2523 tok) | fns: _build_module_index, _resolve_import, analyze_repository, build_llm_map | -> src/repoxray/parsers.py, src/repoxray/scanner.py\n- `src/repoxray/cli.py` (Python, 128L, ~1013 tok) | fns: _is_git_url, _clone_temp, build_parser, main | -> src/repoxray/analyzer.py, src/repoxray/html_renderer.py\n- `src/repoxray/parsers.py` (Python, 149L, ~1389 tok) | classes: ParsedFile | fns: _parse_python, _parse_js_ts, _parse_go, _parse_rust, parse_file\n- `src/repoxray/scanner.py` (Python, 179L, ~1125 tok) | classes: ScannedFile | fns: estimate_tokens, detect_language, _is_likely_binary, scan_repository\n- `docs/index.html` (HTML, 630L, ~7231 tok) | fns: langColor, fmt, updateBudget, resize, screenToWorld, selectNode, stepPhysics, matchesFilter, draw\n- `README.md` (Markdown, 144L, ~1591 tok)\n- `LAUNCH_KIT.md` (Markdown, 52L, ~769 tok)\n- `tests/test_repoxray.py` (Python, 78L, ~709 tok) | fns: _make_sample_repo, test_analyze_repository_graph_and_tokens, test_html_renderer_embeds_data, test_cli_html_json_and_llm_map | -> src/repoxray/analyzer.py, src/repoxray/cli.py, src/repoxray/html_renderer.py\n- `AI_SETUP.md` (Markdown, 64L, ~593 tok)\n- `pyproject.toml` (TOML, 71L, ~477 tok)\n- `.github/workflows/ci.yml` (YAML, 36L, ~197 tok)\n- `CONTRIBUTING.md` (Markdown, 19L, ~189 tok)\n- `src/repoxray/__init__.py` (Python, 4L, ~38 tok)\n- `src/repoxray/__main__.py` (Python, 6L, ~33 tok) | -> src/repoxray/cli.py\n"};
-const LANG_COLORS = {
-  Python: "#38bdf8",
-  TypeScript: "#818cf8",
-  JavaScript: "#fbbf24",
-  Go: "#2dd4bf",
-  Rust: "#fb923c",
-  Java: "#f87171",
-  "C#": "#a78bfa",
-  "C++": "#f472b6",
-  C: "#e879f9",
-  Markdown: "#34d399",
-  JSON: "#94a3b8",
-  YAML: "#94a3b8",
-  TOML: "#94a3b8",
-  HTML: "#fb7185",
-  CSS: "#60a5fa",
-};
-function langColor(lang) { return LANG_COLORS[lang] || "#cbd5e1"; }
+const REPORT = {"repo_name": "repoxray", "summary": {"total_files": 15, "total_lines": 2795, "total_tokens": 26494, "total_edges": 8, "llm_map_tokens": 573, "compression_pct": 97.8}, "languages": [{"name": "Python", "tokens": 15205, "files": 8, "share": 57.4}, {"name": "HTML", "tokens": 7473, "files": 1, "share": 28.2}, {"name": "Markdown", "tokens": 3142, "files": 4, "share": 11.9}, {"name": "TOML", "tokens": 477, "files": 1, "share": 1.8}, {"name": "YAML", "tokens": 197, "files": 1, "share": 0.7}], "folders": [{"name": "src", "tokens": 14496, "files": 7, "share": 54.7}, {"name": "docs", "tokens": 7473, "files": 1, "share": 28.2}, {"name": "(root)", "tokens": 3619, "files": 5, "share": 13.7}, {"name": "tests", "tokens": 709, "files": 1, "share": 2.7}, {"name": ".github", "tokens": 197, "files": 1, "share": 0.7}], "reading_order": [{"step": 1, "path": "src/repoxray/cli.py", "language": "Python", "tokens": 1013, "reason": "Entrypoint · Imported by 2 file(s) · Orchestrates 2 module(s)"}, {"step": 2, "path": "tests/test_repoxray.py", "language": "Python", "tokens": 709, "reason": "Entrypoint · Orchestrates 3 module(s)"}, {"step": 3, "path": "src/repoxray/parsers.py", "language": "Python", "tokens": 1389, "reason": "Entrypoint · Imported by 1 file(s)"}, {"step": 4, "path": "README.md", "language": "Markdown", "tokens": 1591, "reason": "Project overview"}, {"step": 5, "path": "src/repoxray/__main__.py", "language": "Python", "tokens": 33, "reason": "Entrypoint · Orchestrates 1 module(s)"}, {"step": 6, "path": "src/repoxray/analyzer.py", "language": "Python", "tokens": 2523, "reason": "Imported by 2 file(s) · Orchestrates 2 module(s)"}, {"step": 7, "path": "src/repoxray/html_renderer.py", "language": "Python", "tokens": 8375, "reason": "Imported by 2 file(s)"}, {"step": 8, "path": "src/repoxray/scanner.py", "language": "Python", "tokens": 1125, "reason": "Imported by 1 file(s)"}], "nodes": [{"id": "AI_SETUP.md", "label": "AI_SETUP.md", "folder": "(root)", "language": "Markdown", "lines": 64, "tokens": 593, "token_share": 2.24, "classes": [], "functions": [], "imports": [], "in_degree": 0, "out_degree": 0, "is_entrypoint": false}, {"id": "CONTRIBUTING.md", "label": "CONTRIBUTING.md", "folder": "(root)", "language": "Markdown", "lines": 19, "tokens": 189, "token_share": 0.71, "classes": [], "functions": [], "imports": [], "in_degree": 0, "out_degree": 0, "is_entrypoint": false}, {"id": "LAUNCH_KIT.md", "label": "LAUNCH_KIT.md", "folder": "(root)", "language": "Markdown", "lines": 52, "tokens": 769, "token_share": 2.9, "classes": [], "functions": [], "imports": [], "in_degree": 0, "out_degree": 0, "is_entrypoint": false}, {"id": "README.md", "label": "README.md", "folder": "(root)", "language": "Markdown", "lines": 144, "tokens": 1591, "token_share": 6.01, "classes": [], "functions": [], "imports": [], "in_degree": 0, "out_degree": 0, "is_entrypoint": false}, {"id": "pyproject.toml", "label": "pyproject.toml", "folder": "(root)", "language": "TOML", "lines": 71, "tokens": 477, "token_share": 1.8, "classes": [], "functions": [], "imports": [], "in_degree": 0, "out_degree": 0, "is_entrypoint": false}, {"id": ".github/workflows/ci.yml", "label": "ci.yml", "folder": ".github", "language": "YAML", "lines": 36, "tokens": 197, "token_share": 0.74, "classes": [], "functions": [], "imports": [], "in_degree": 0, "out_degree": 0, "is_entrypoint": false}, {"id": "docs/index.html", "label": "index.html", "folder": "docs", "language": "HTML", "lines": 630, "tokens": 7473, "token_share": 28.21, "classes": [], "functions": ["langColor", "fmt", "updateBudget", "resize", "screenToWorld", "selectNode", "stepPhysics", "matchesFilter", "draw"], "imports": [], "in_degree": 0, "out_degree": 0, "is_entrypoint": false}, {"id": "src/repoxray/__init__.py", "label": "__init__.py", "folder": "src", "language": "Python", "lines": 4, "tokens": 38, "token_share": 0.14, "classes": [], "functions": [], "imports": [], "in_degree": 0, "out_degree": 0, "is_entrypoint": false}, {"id": "src/repoxray/__main__.py", "label": "__main__.py", "folder": "src", "language": "Python", "lines": 6, "tokens": 33, "token_share": 0.12, "classes": [], "functions": [], "imports": [".cli"], "in_degree": 0, "out_degree": 1, "is_entrypoint": true}, {"id": "src/repoxray/analyzer.py", "label": "analyzer.py", "folder": "src", "language": "Python", "lines": 267, "tokens": 2523, "token_share": 9.52, "classes": [], "functions": ["_build_module_index", "_resolve_import", "analyze_repository", "build_llm_map"], "imports": ["__future__", "collections", "pathlib", "typing", ".parsers", ".scanner"], "in_degree": 2, "out_degree": 2, "is_entrypoint": false}, {"id": "src/repoxray/cli.py", "label": "cli.py", "folder": "src", "language": "Python", "lines": 128, "tokens": 1013, "token_share": 3.82, "classes": [], "functions": ["_is_git_url", "_clone_temp", "build_parser", "main"], "imports": ["__future__", "argparse", "json", "shutil", "subprocess", "sys", "tempfile", "webbrowser", "pathlib", ".__version__", ".analyzer", ".html_renderer"], "in_degree": 2, "out_degree": 2, "is_entrypoint": true}, {"id": "src/repoxray/html_renderer.py", "label": "html_renderer.py", "folder": "src", "language": "Python", "lines": 968, "tokens": 8375, "token_share": 31.61, "classes": [], "functions": ["render_html"], "imports": ["__future__", "html", "json", "typing"], "in_degree": 2, "out_degree": 0, "is_entrypoint": false}, {"id": "src/repoxray/parsers.py", "label": "parsers.py", "folder": "src", "language": "Python", "lines": 149, "tokens": 1389, "token_share": 5.24, "classes": ["ParsedFile"], "functions": ["_parse_python", "_parse_js_ts", "_parse_go", "_parse_rust", "parse_file"], "imports": ["__future__", "ast", "re", "dataclasses"], "in_degree": 1, "out_degree": 0, "is_entrypoint": true}, {"id": "src/repoxray/scanner.py", "label": "scanner.py", "folder": "src", "language": "Python", "lines": 179, "tokens": 1125, "token_share": 4.25, "classes": ["ScannedFile"], "functions": ["estimate_tokens", "detect_language", "_is_likely_binary", "scan_repository"], "imports": ["__future__", "os", "dataclasses", "pathlib"], "in_degree": 1, "out_degree": 0, "is_entrypoint": false}, {"id": "tests/test_repoxray.py", "label": "test_repoxray.py", "folder": "tests", "language": "Python", "lines": 78, "tokens": 709, "token_share": 2.68, "classes": [], "functions": ["_make_sample_repo", "test_analyze_repository_graph_and_tokens", "test_html_renderer_embeds_data", "test_cli_html_json_and_llm_map"], "imports": ["__future__", "json", "pathlib", "repoxray.analyzer", "repoxray.cli", "repoxray.html_renderer"], "in_degree": 0, "out_degree": 3, "is_entrypoint": true}], "edges": [{"source": "src/repoxray/__main__.py", "target": "src/repoxray/cli.py"}, {"source": "src/repoxray/analyzer.py", "target": "src/repoxray/parsers.py"}, {"source": "src/repoxray/analyzer.py", "target": "src/repoxray/scanner.py"}, {"source": "src/repoxray/cli.py", "target": "src/repoxray/analyzer.py"}, {"source": "src/repoxray/cli.py", "target": "src/repoxray/html_renderer.py"}, {"source": "tests/test_repoxray.py", "target": "src/repoxray/analyzer.py"}, {"source": "tests/test_repoxray.py", "target": "src/repoxray/cli.py"}, {"source": "tests/test_repoxray.py", "target": "src/repoxray/html_renderer.py"}], "llm_map": "# RepoXRay Compressed Map: repoxray\nFiles: 15 | Full repo: ~26,494 tokens | Internal edges: 8\n\n## Recommended Reading Order\n1. `src/repoxray/cli.py` — Entrypoint · Imported by 2 file(s) · Orchestrates 2 module(s) (~1,013 tok)\n2. `tests/test_repoxray.py` — Entrypoint · Orchestrates 3 module(s) (~709 tok)\n3. `src/repoxray/parsers.py` — Entrypoint · Imported by 1 file(s) (~1,389 tok)\n4. `README.md` — Project overview (~1,591 tok)\n5. `src/repoxray/__main__.py` — Entrypoint · Orchestrates 1 module(s) (~33 tok)\n6. `src/repoxray/analyzer.py` — Imported by 2 file(s) · Orchestrates 2 module(s) (~2,523 tok)\n\n## Module Signatures & Dependencies\n- `src/repoxray/html_renderer.py` (Python, 968L, ~8375 tok) | fns: render_html\n- `src/repoxray/analyzer.py` (Python, 267L, ~2523 tok) | fns: _build_module_index, _resolve_import, analyze_repository, build_llm_map | -> src/repoxray/parsers.py, src/repoxray/scanner.py\n- `src/repoxray/cli.py` (Python, 128L, ~1013 tok) | fns: _is_git_url, _clone_temp, build_parser, main | -> src/repoxray/analyzer.py, src/repoxray/html_renderer.py\n- `src/repoxray/parsers.py` (Python, 149L, ~1389 tok) | classes: ParsedFile | fns: _parse_python, _parse_js_ts, _parse_go, _parse_rust, parse_file\n- `src/repoxray/scanner.py` (Python, 179L, ~1125 tok) | classes: ScannedFile | fns: estimate_tokens, detect_language, _is_likely_binary, scan_repository\n- `docs/index.html` (HTML, 630L, ~7473 tok) | fns: langColor, fmt, updateBudget, resize, screenToWorld, selectNode, stepPhysics, matchesFilter, draw\n- `README.md` (Markdown, 144L, ~1591 tok)\n- `LAUNCH_KIT.md` (Markdown, 52L, ~769 tok)\n- `tests/test_repoxray.py` (Python, 78L, ~709 tok) | fns: _make_sample_repo, test_analyze_repository_graph_and_tokens, test_html_renderer_embeds_data, test_cli_html_json_and_llm_map | -> src/repoxray/analyzer.py, src/repoxray/cli.py, src/repoxray/html_renderer.py\n- `AI_SETUP.md` (Markdown, 64L, ~593 tok)\n- `pyproject.toml` (TOML, 71L, ~477 tok)\n- `.github/workflows/ci.yml` (YAML, 36L, ~197 tok)\n- `CONTRIBUTING.md` (Markdown, 19L, ~189 tok)\n- `src/repoxray/__init__.py` (Python, 4L, ~38 tok)\n- `src/repoxray/__main__.py` (Python, 6L, ~33 tok) | -> src/repoxray/cli.py\n"};
+const PALETTE = ["#f97316", "#e4e4e7", "#71717a", "#22c55e", "#eab308", "#38bdf8", "#a1a1aa", "#ef4444"];
 function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
 
-// Top stats
-const s = REPORT.summary;
-document.getElementById("topStats").innerHTML = `
-  <span class="stat">Files <b>${fmt(s.total_files)}</b></span>
-  <span class="stat">Lines <b>${fmt(s.total_lines)}</b></span>
-  <span class="stat">Full Repo <b>~${fmt(s.total_tokens)} tok</b></span>
-  <span class="stat good">LLM Map <b>~${fmt(s.llm_map_tokens)} tok (-${s.compression_pct}%)</b></span>
-  <span class="stat">Edges <b>${fmt(s.total_edges)}</b></span>
-`;
-
-// Context budget simulator
-function updateBudget() {
-  const limit = Number(document.getElementById("ctxSelect").value);
-  const pct = Math.min(100, (s.total_tokens / limit) * 100);
-  const mapPct = Math.min(100, (s.llm_map_tokens / limit) * 100);
-  document.getElementById("budgetText").textContent =
-    `Full repo uses ${pct.toFixed(1)}% of ${fmt(limit)} tokens`;
-  document.getElementById("budgetFill").style.width = `${Math.max(2, pct)}%`;
-  document.getElementById("compressText").textContent =
-    `Compressed LLM Map uses only ${mapPct.toFixed(2)}% (${fmt(s.llm_map_tokens)} tok)`;
-}
-document.getElementById("ctxSelect").addEventListener("change", updateBudget);
-updateBudget();
-
-// LLM map box + copy button
-const llmBox = document.getElementById("llmMapBox");
-llmBox.value = REPORT.llm_map || "";
-document.getElementById("copyMapBtn").addEventListener("click", async () => {
-  const btn = document.getElementById("copyMapBtn");
-  try {
-    await navigator.clipboard.writeText(llmBox.value);
-    btn.textContent = "Copied!";
-    setTimeout(() => (btn.textContent = "Copy LLM Map"), 1500);
-  } catch {
-    llmBox.select();
-    document.execCommand("copy");
-    btn.textContent = "Copied!";
-    setTimeout(() => (btn.textContent = "Copy LLM Map"), 1500);
-  }
+// Tabs
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("view-" + btn.dataset.tab).classList.add("active");
+    if (btn.dataset.tab === "graph") { resizeCanvas(); }
+  });
 });
 
-// Language legend
-document.getElementById("langLegend").innerHTML = REPORT.languages.slice(0, 8).map(l =>
-  `<span><span class="dot" style="background:${langColor(l.name)}"></span>${l.name} (${l.files})</span>`
+// State for interactive token budget exclusion
+const excluded = new Set();
+let sortKey = "tokens";
+let sortDir = -1;
+let tableQuery = "";
+
+function getModel() {
+  const [limit, price] = document.getElementById("modelSelect").value.split("|").map(Number);
+  return { limit, price };
+}
+
+function renderKPIsAndBudget() {
+  const s = REPORT.summary;
+  const activeNodes = REPORT.nodes.filter(n => !excluded.has(n.id));
+  const activeTokens = activeNodes.reduce((a, b) => a + b.tokens, 0);
+  const savedByExclude = s.total_tokens - activeTokens;
+  const { limit, price } = getModel();
+
+  const pct = (activeTokens / limit) * 100;
+  const costOnce = (activeTokens / 1_000_000) * price;
+  const cost50 = costOnce * 50;
+  const mapCost50 = ((s.llm_map_tokens / 1_000_000) * price) * 50;
+
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi">
+      <div class="kpi-label">Active Context</div>
+      <div class="kpi-val accent">${fmt(activeTokens)}</div>
+      <div class="kpi-sub">${activeNodes.length} / ${s.total_files} files ${savedByExclude > 0 ? `(-${fmt(savedByExclude)} tok)` : ""}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Compressed LLM Map</div>
+      <div class="kpi-val ok">${fmt(s.llm_map_tokens)}</div>
+      <div class="kpi-sub">-${s.compression_pct}% vs full repo</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Lines of Code</div>
+      <div class="kpi-val">${fmt(s.total_lines)}</div>
+      <div class="kpi-sub">${REPORT.languages.length} language(s)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Dependency Edges</div>
+      <div class="kpi-val">${fmt(s.total_edges)}</div>
+      <div class="kpi-sub">Internal module links</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">50-Turn Input Est.</div>
+      <div class="kpi-val">$${cost50.toFixed(2)}</div>
+      <div class="kpi-sub">With LLM Map: $${mapCost50.toFixed(3)}</div>
+    </div>
+  `;
+
+  document.getElementById("ctxPctLabel").textContent = `${pct.toFixed(1)}% of ${fmt(limit)}`;
+  const meter = document.getElementById("ctxMeter");
+  meter.style.width = `${Math.min(100, Math.max(1.5, pct))}%`;
+  meter.className = "meter-fill" + (pct > 80 ? " danger" : pct < 30 ? " ok" : "");
+  document.getElementById("costOnce").textContent = `$${costOnce.toFixed(4)}`;
+  document.getElementById("costSession").textContent = `$${cost50.toFixed(2)}`;
+  document.getElementById("mapSavingNote").textContent =
+    `Tip: Uncheck heavy files in the table to simulate .cursorignore / .claudeignore savings, or paste the Compressed LLM Map (~${fmt(s.llm_map_tokens)} tok).`;
+  document.getElementById("selectedCount").textContent =
+    excluded.size > 0 ? `(${excluded.size} excluded)` : "";
+}
+
+function renderTable() {
+  const maxTok = Math.max(1, ...REPORT.nodes.map(n => n.tokens));
+  const rows = REPORT.nodes
+    .filter(n => !tableQuery || n.id.toLowerCase().includes(tableQuery) || n.language.toLowerCase().includes(tableQuery))
+    .sort((a, b) => {
+      const av = a[sortKey], bv = b[sortKey];
+      if (typeof av === "string") return av.localeCompare(bv) * sortDir;
+      return (av - bv) * sortDir;
+    });
+
+  const tbody = document.getElementById("fileTableBody");
+  tbody.innerHTML = rows.map(n => {
+    const isEx = excluded.has(n.id);
+    const w = Math.max(2, Math.round((n.tokens / maxTok) * 100));
+    return `
+      <tr class="${isEx ? "excluded" : ""}" data-id="${n.id}">
+        <td><input type="checkbox" class="inc-box" data-id="${n.id}" ${isEx ? "" : "checked"} /></td>
+        <td class="mono">${n.id} ${n.is_entrypoint ? '<span class="pill entry">entry</span>' : ""}</td>
+        <td><span class="pill">${n.language}</span></td>
+        <td class="num">${fmt(n.lines)}</td>
+        <td class="num">${fmt(n.tokens)}</td>
+        <td class="num muted">${n.token_share}%</td>
+        <td class="bar-cell"><div class="mini-bar"><div style="width:${w}%"></div></div></td>
+        <td class="num muted">${n.in_degree}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+document.getElementById("fileTableBody").addEventListener("change", (e) => {
+  if (!e.target.classList.contains("inc-box")) return;
+  const id = e.target.dataset.id;
+  if (e.target.checked) excluded.delete(id);
+  else excluded.add(id);
+  renderKPIsAndBudget();
+  renderTable();
+});
+
+document.querySelectorAll("th[data-sort]").forEach(th => {
+  th.addEventListener("click", () => {
+    const k = th.dataset.sort;
+    if (sortKey === k) sortDir *= -1;
+    else { sortKey = k; sortDir = k === "id" || k === "language" ? 1 : -1; }
+    renderTable();
+  });
+});
+
+document.getElementById("tableFilter").addEventListener("input", (e) => {
+  tableQuery = e.target.value.trim().toLowerCase();
+  renderTable();
+});
+document.getElementById("toggleAllBtn").addEventListener("click", () => {
+  excluded.clear();
+  renderKPIsAndBudget();
+  renderTable();
+});
+document.getElementById("modelSelect").addEventListener("change", renderKPIsAndBudget);
+
+// Folder breakdown
+document.getElementById("folderStack").innerHTML = REPORT.folders.slice(0, 8).map((f, i) =>
+  `<div style="width:${Math.max(2, f.share)}%;background:${PALETTE[i % PALETTE.length]}" title="${f.name}: ${f.share}%"></div>`
 ).join("");
+document.getElementById("folderList").innerHTML = REPORT.folders.slice(0, 10).map((f, i) => `
+  <div class="folder-row">
+    <span class="swatch" style="background:${PALETTE[i % PALETTE.length]}"></span>
+    <span class="mono">${f.name}</span>
+    <span class="mono muted">~${fmt(f.tokens)}</span>
+    <span class="mono dim">${f.share}%</span>
+  </div>
+`).join("");
 
 // Reading order
-const readingEl = document.getElementById("readingList");
-readingEl.innerHTML = REPORT.reading_order.map(r => `
-  <div class="row-item" data-path="${r.path}">
-    <div class="row-top">
-      <span class="path">${r.step}. ${r.path}</span>
-      <span class="sub mono">~${fmt(r.tokens)}</span>
+document.getElementById("readingOrder").innerHTML = REPORT.reading_order.map(r => `
+  <div class="step-item" data-jump="${r.path}">
+    <span class="step-num">${r.step}</span>
+    <div style="min-width:0;flex:1">
+      <div class="mono" style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.path}</div>
+      <div class="dim" style="font-size:11px">${r.reason} · ~${fmt(r.tokens)} tok</div>
     </div>
-    <div class="sub">${r.reason}</div>
   </div>
 `).join("");
 
-// Folder heatmap
-const folderEl = document.getElementById("folderList");
-folderEl.innerHTML = REPORT.folders.slice(0, 12).map(f => `
-  <div class="row-item" data-folder="${f.name}">
-    <div class="row-top">
-      <span class="path">${f.name}</span>
-      <span class="sub mono">${f.share}% · ~${fmt(f.tokens)}</span>
-    </div>
-    <div class="heat-bar"><div class="heat-fill" style="width:${Math.max(3, f.share)}%"></div></div>
-  </div>
-`).join("");
+document.getElementById("readingOrder").addEventListener("click", (e) => {
+  const item = e.target.closest("[data-jump]");
+  if (!item) return;
+  document.querySelector('.tab[data-tab="graph"]').click();
+  const node = nodeById.get(item.dataset.jump);
+  if (node) { selectNode(node); cam.x = -node.x * cam.zoom; cam.y = -node.y * cam.zoom; }
+});
 
-// Graph setup
+// LLM Map controls
+const llmText = document.getElementById("llmMapText");
+llmText.value = REPORT.llm_map || "";
+document.getElementById("mapBadge").textContent =
+  `~${fmt(REPORT.summary.llm_map_tokens)} tok (-${REPORT.summary.compression_pct}%)`;
+
+async function copyMap(btn) {
+  const orig = btn.textContent;
+  try { await navigator.clipboard.writeText(llmText.value); }
+  catch { llmText.select(); document.execCommand("copy"); }
+  btn.textContent = "Copied";
+  setTimeout(() => (btn.textContent = orig), 1400);
+}
+document.getElementById("copyMapBtn").addEventListener("click", (e) => copyMap(e.target));
+document.getElementById("copyMapTop").addEventListener("click", (e) => copyMap(e.target));
+document.getElementById("downloadMapBtn").addEventListener("click", () => {
+  const blob = new Blob([llmText.value], { type: "text/markdown;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${REPORT.repo_name}-llm-map.md`;
+  a.click();
+});
+
+// Architecture Graph (precision box nodes + directed arrows)
 const canvas = document.getElementById("graphCanvas");
 const ctx = canvas.getContext("2d");
 const nodeById = new Map();
 const nodes = REPORT.nodes.map((n, i) => {
   const angle = (i / Math.max(1, REPORT.nodes.length)) * Math.PI * 2;
-  const radius = 120 + (i % 5) * 42;
+  const radius = 150 + (i % 4) * 55;
   const obj = {
     ...n,
     x: Math.cos(angle) * radius,
     y: Math.sin(angle) * radius,
     vx: 0,
     vy: 0,
-    r: Math.max(6, Math.min(24, 6 + Math.sqrt(n.tokens || 1) * 0.22 + n.in_degree * 2)),
+    w: Math.max(118, Math.min(200, n.label.length * 7.5 + 48)),
+    h: 40,
   };
   nodeById.set(n.id, obj);
   return obj;
@@ -424,17 +770,17 @@ let dragNode = null;
 let panning = false;
 let lastMouse = { x: 0, y: 0 };
 let cam = { x: 0, y: 0, zoom: 1 };
-let filterText = "";
+let graphQuery = "";
 
-function resize() {
+function resizeCanvas() {
   const dpr = window.devicePixelRatio || 1;
   const rect = canvas.getBoundingClientRect();
-  canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-  canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+  if (rect.width <= 0 || rect.height <= 0) return;
+  canvas.width = Math.floor(rect.width * dpr);
+  canvas.height = Math.floor(rect.height * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
-window.addEventListener("resize", resize);
-resize();
+window.addEventListener("resize", resizeCanvas);
 
 function screenToWorld(sx, sy) {
   const rect = canvas.getBoundingClientRect();
@@ -449,56 +795,45 @@ function selectNode(node) {
   if (!node) return;
   const incoming = edges.filter(e => e.target === node).map(e => e.source.id);
   const outgoing = edges.filter(e => e.source === node).map(e => e.target.id);
-  const chips = (arr) => arr.length
-    ? `<div class="chip-wrap">${arr.map(x => `<span class="chip mono">${x}</span>`).join("")}</div>`
-    : `<div class="sub">None</div>`;
+  const chips = arr => arr.length
+    ? `<div class="chip-list">${arr.map(x => `<span class="chip">${x}</span>`).join("")}</div>`
+    : `<div class="dim" style="font-size:11.5px;margin-top:4px">None</div>`;
 
-  document.getElementById("inspector").innerHTML = `
-    <h3>File Inspector</h3>
-    <div class="path" style="font-size:13px;color:var(--cyan);margin-bottom:6px">${node.id}</div>
-    <div class="stats" style="margin-bottom:10px">
-      <span class="stat">${node.language}</span>
-      <span class="stat"><b>${fmt(node.lines)}</b> lines</span>
-      <span class="stat"><b>~${fmt(node.tokens)}</b> tok (${node.token_share}%)</span>
+  document.getElementById("inspectorPanel").innerHTML = `
+    <div class="dim" style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.06em">Selected Module</div>
+    <div class="mono" style="font-size:13px;font-weight:600;color:var(--accent);margin:4px 0 10px;word-break:break-all">${node.id}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+      <span class="pill">${node.language}</span>
+      <span class="pill">${fmt(node.lines)} lines</span>
+      <span class="pill">~${fmt(node.tokens)} tok (${node.token_share}%)</span>
     </div>
-    <h3>Imported By (${incoming.length})</h3>
+    <div class="card-title" style="margin-top:12px">Imported By (${incoming.length})</div>
     ${chips(incoming)}
-    <h3 style="margin-top:10px">Imports Internal (${outgoing.length})</h3>
+    <div class="card-title" style="margin-top:14px">Imports Internal (${outgoing.length})</div>
     ${chips(outgoing)}
-    <h3 style="margin-top:10px">Classes (${node.classes.length})</h3>
+    <div class="card-title" style="margin-top:14px">Classes (${node.classes.length})</div>
     ${chips(node.classes.slice(0, 15))}
-    <h3 style="margin-top:10px">Functions (${node.functions.length})</h3>
+    <div class="card-title" style="margin-top:14px">Functions (${node.functions.length})</div>
     ${chips(node.functions.slice(0, 18))}
   `;
 }
 
-readingEl.addEventListener("click", (e) => {
-  const row = e.target.closest("[data-path]");
-  if (!row) return;
-  const node = nodeById.get(row.dataset.path);
-  if (node) {
-    selectNode(node);
-    cam.x = -node.x * cam.zoom;
-    cam.y = -node.y * cam.zoom;
-  }
+document.getElementById("graphSearch").addEventListener("input", e => {
+  graphQuery = e.target.value.trim().toLowerCase();
 });
-
-document.getElementById("searchInput").addEventListener("input", (e) => {
-  filterText = e.target.value.trim().toLowerCase();
-});
-document.getElementById("resetViewBtn").addEventListener("click", () => {
+document.getElementById("resetCamBtn").addEventListener("click", () => {
   cam = { x: 0, y: 0, zoom: 1 };
-  filterText = "";
-  document.getElementById("searchInput").value = "";
+  graphQuery = "";
+  document.getElementById("graphSearch").value = "";
 });
 
-canvas.addEventListener("mousedown", (e) => {
+canvas.addEventListener("mousedown", e => {
   const rect = canvas.getBoundingClientRect();
   const w = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
   lastMouse = { x: e.clientX, y: e.clientY };
   for (let i = nodes.length - 1; i >= 0; i--) {
     const n = nodes[i];
-    if (Math.hypot(w.x - n.x, w.y - n.y) <= n.r + 4) {
+    if (w.x >= n.x - n.w / 2 && w.x <= n.x + n.w / 2 && w.y >= n.y - n.h / 2 && w.y <= n.y + n.h / 2) {
       dragNode = n;
       selectNode(n);
       return;
@@ -506,14 +841,11 @@ canvas.addEventListener("mousedown", (e) => {
   }
   panning = true;
 });
-window.addEventListener("mousemove", (e) => {
+window.addEventListener("mousemove", e => {
   if (dragNode) {
     const rect = canvas.getBoundingClientRect();
     const w = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
-    dragNode.x = w.x;
-    dragNode.y = w.y;
-    dragNode.vx = 0;
-    dragNode.vy = 0;
+    dragNode.x = w.x; dragNode.y = w.y; dragNode.vx = 0; dragNode.vy = 0;
   } else if (panning) {
     cam.x += e.clientX - lastMouse.x;
     cam.y += e.clientY - lastMouse.y;
@@ -521,110 +853,101 @@ window.addEventListener("mousemove", (e) => {
   }
 });
 window.addEventListener("mouseup", () => { dragNode = null; panning = false; });
-canvas.addEventListener("wheel", (e) => {
+canvas.addEventListener("wheel", e => {
   e.preventDefault();
-  const factor = e.deltaY < 0 ? 1.12 : 0.89;
-  cam.zoom = Math.max(0.25, Math.min(3.5, cam.zoom * factor));
+  cam.zoom = Math.max(0.3, Math.min(3.0, cam.zoom * (e.deltaY < 0 ? 1.1 : 0.9)));
 }, { passive: false });
 
-// Lightweight physics simulation
 let simSteps = 220;
-function stepPhysics() {
+function stepSim() {
   if (simSteps <= 0 && !dragNode) return;
   if (simSteps > 0) simSteps--;
-  const repulse = 2600;
   for (let i = 0; i < nodes.length; i++) {
     const a = nodes[i];
-    a.vx += -a.x * 0.008;
-    a.vy += -a.y * 0.008;
+    a.vx += -a.x * 0.006;
+    a.vy += -a.y * 0.006;
     for (let j = i + 1; j < nodes.length; j++) {
       const b = nodes[j];
-      const dx = a.x - b.x;
-      const dy = a.y - b.y;
-      const dist2 = dx * dx + dy * dy + 25;
-      const f = repulse / dist2;
+      const dx = a.x - b.x, dy = a.y - b.y;
+      const dist2 = dx * dx + dy * dy + 400;
       const d = Math.sqrt(dist2);
-      const fx = (dx / d) * f;
-      const fy = (dy / d) * f;
-      a.vx += fx; a.vy += fy;
-      b.vx -= fx; b.vy -= fy;
+      const f = 14000 / dist2;
+      a.vx += (dx / d) * f; a.vy += (dy / d) * f;
+      b.vx -= (dx / d) * f; b.vy -= (dy / d) * f;
     }
   }
   for (const e of edges) {
-    const dx = e.target.x - e.source.x;
-    const dy = e.target.y - e.source.y;
+    const dx = e.target.x - e.source.x, dy = e.target.y - e.source.y;
     const d = Math.sqrt(dx * dx + dy * dy) || 1;
-    const force = (d - 110) * 0.015;
-    const fx = (dx / d) * force;
-    const fy = (dy / d) * force;
-    e.source.vx += fx; e.source.vy += fy;
-    e.target.vx -= fx; e.target.vy -= fy;
+    const f = (d - 190) * 0.015;
+    e.source.vx += (dx / d) * f; e.source.vy += (dy / d) * f;
+    e.target.vx -= (dx / d) * f; e.target.vy -= (dy / d) * f;
   }
   for (const n of nodes) {
     if (n === dragNode) continue;
-    n.vx *= 0.82;
-    n.vy *= 0.82;
-    n.x += n.vx;
-    n.y += n.vy;
+    n.vx *= 0.8; n.vy *= 0.8;
+    n.x += n.vx; n.y += n.vy;
   }
 }
 
-function matchesFilter(n) {
-  if (!filterText) return true;
-  if (n.id.toLowerCase().includes(filterText)) return true;
-  if (n.language.toLowerCase().includes(filterText)) return true;
-  return n.classes.some(c => c.toLowerCase().includes(filterText))
-      || n.functions.some(f => f.toLowerCase().includes(filterText));
+function matchGraph(n) {
+  if (!graphQuery) return true;
+  return n.id.toLowerCase().includes(graphQuery)
+    || n.classes.some(c => c.toLowerCase().includes(graphQuery))
+    || n.functions.some(f => f.toLowerCase().includes(graphQuery));
 }
 
-function draw() {
-  stepPhysics();
+function drawGraph() {
+  stepSim();
   const rect = canvas.getBoundingClientRect();
-  ctx.clearRect(0, 0, rect.width, rect.height);
-  ctx.save();
-  ctx.translate(rect.width / 2 + cam.x, rect.height / 2 + cam.y);
-  ctx.scale(cam.zoom, cam.zoom);
+  if (rect.width > 0 && rect.height > 0) {
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    ctx.save();
+    ctx.translate(rect.width / 2 + cam.x, rect.height / 2 + cam.y);
+    ctx.scale(cam.zoom, cam.zoom);
 
-  // Edges
-  for (const e of edges) {
-    const hi = selectedNode && (e.source === selectedNode || e.target === selectedNode);
-    ctx.beginPath();
-    ctx.moveTo(e.source.x, e.source.y);
-    ctx.lineTo(e.target.x, e.target.y);
-    ctx.strokeStyle = hi ? "rgba(56, 189, 248, 0.85)" : "rgba(148, 163, 184, 0.22)";
-    ctx.lineWidth = hi ? 2 : 1;
-    ctx.stroke();
-  }
-
-  // Nodes
-  for (const n of nodes) {
-    const match = matchesFilter(n);
-    const isSel = n === selectedNode;
-    ctx.globalAlpha = match ? 1.0 : 0.16;
-    ctx.beginPath();
-    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-    ctx.fillStyle = langColor(n.language);
-    ctx.fill();
-    if (isSel || n.is_entrypoint) {
-      ctx.lineWidth = isSel ? 3 : 2;
-      ctx.strokeStyle = isSel ? "#ffffff" : "#34d399";
+    for (const e of edges) {
+      const hi = selectedNode && (e.source === selectedNode || e.target === selectedNode);
+      ctx.beginPath();
+      ctx.moveTo(e.source.x, e.source.y);
+      ctx.lineTo(e.target.x, e.target.y);
+      ctx.strokeStyle = hi ? "#f97316" : "#3f3f46";
+      ctx.lineWidth = hi ? 1.8 : 1;
       ctx.stroke();
     }
-    if (cam.zoom >= 0.65 || isSel || n.in_degree >= 2) {
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "11px ui-monospace, Consolas, monospace";
-      ctx.fillText(n.label, n.x + n.r + 5, n.y + 4);
+
+    for (const n of nodes) {
+      const ok = matchGraph(n);
+      const isSel = n === selectedNode;
+      ctx.globalAlpha = ok ? 1 : 0.18;
+      const x = n.x - n.w / 2, y = n.y - n.h / 2;
+      ctx.fillStyle = isSel ? "#18181b" : "#111113";
+      ctx.strokeStyle = isSel ? "#f97316" : (n.is_entrypoint ? "#22c55e" : "#27272a");
+      ctx.lineWidth = isSel ? 2 : 1;
+      ctx.beginPath();
+      ctx.roundRect(x, y, n.w, n.h, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#fafafa";
+      ctx.font = "600 11.5px ui-monospace, Consolas, monospace";
+      ctx.fillText(n.label.slice(0, 22), x + 10, y + 17);
+      ctx.fillStyle = "#71717a";
+      ctx.font = "10.5px ui-monospace, Consolas, monospace";
+      ctx.fillText(`~${fmt(n.tokens)} tok · ${n.language}`, x + 10, y + 32);
     }
+    ctx.restore();
   }
-  ctx.restore();
-  requestAnimationFrame(draw);
+  requestAnimationFrame(drawGraph);
 }
 
+renderKPIsAndBudget();
+renderTable();
 if (REPORT.reading_order.length > 0) {
   const first = nodeById.get(REPORT.reading_order[0].path);
   if (first) selectNode(first);
 }
-requestAnimationFrame(draw);
+requestAnimationFrame(drawGraph);
 </script>
 </body>
 </html>
