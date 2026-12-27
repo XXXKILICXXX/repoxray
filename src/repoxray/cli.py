@@ -14,6 +14,7 @@ from pathlib import Path
 from . import __version__
 from .analyzer import analyze_repository
 from .html_renderer import render_html
+from .mcp_server import serve_mcp
 
 
 def _is_git_url(target: str) -> bool:
@@ -74,6 +75,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Maximum source files to scan (default: 800).",
     )
     parser.add_argument(
+        "--mcp",
+        action="store_true",
+        help="Run as a Model Context Protocol (MCP) stdio server for Claude Desktop, Cursor, Antigravity & Windsurf.",
+    )
+    parser.add_argument(
         "-v",
         "--version",
         action="version",
@@ -85,6 +91,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.mcp:
+        return serve_mcp()
 
     tmp_dir: Path | None = None
     try:

@@ -49,6 +49,7 @@ dev = [
 
 [project.scripts]
 repoxray = "repoxray.cli:main"
+repoxray-mcp = "repoxray.mcp_server:serve_mcp"
 
 [project.urls]
 Homepage = "https://xxxkilicxxx.github.io/repoxray/"

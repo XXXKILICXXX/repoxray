@@ -8,6 +8,7 @@ from pathlib import Path
 from repoxray.analyzer import analyze_repository
 from repoxray.cli import main
 from repoxray.html_renderer import render_html
+from repoxray.mcp_server import dispatch_mcp
 
 
 def _make_sample_repo(tmp_path: Path) -> Path:
@@ -76,3 +77,25 @@ def test_cli_html_json_and_llm_map(tmp_path: Path, capsys) -> None:
     md = capsys.readouterr().out
     assert "# RepoXRay Compressed Map:" in md
     assert "src/app.py" in md
+
+
+def test_mcp_server_protocol(tmp_path: Path) -> None:
+    repo = _make_sample_repo(tmp_path / "mcp_repo")
+    init = dispatch_mcp({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
+    assert init is not None
+    assert init["result"]["serverInfo"]["name"] == "repoxray"
+
+    tools = dispatch_mcp({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
+    assert tools is not None
+    assert len(tools["result"]["tools"]) == 3
+
+    call = dispatch_mcp(
+        {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {"name": "repoxray_llm_map", "arguments": {"path": str(repo)}},
+        }
+    )
+    assert call is not None
+    assert "src/app.py" in call["result"]["content"][0]["text"]
