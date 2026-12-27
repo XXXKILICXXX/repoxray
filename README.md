@@ -52,7 +52,17 @@ Drag nodes, scroll to zoom, search symbols, switch between **128K / 200K / 1M** 
 
 ## Quick Start (10 Seconds)
 
-### Install
+### 🤖 Let Your AI Agent Install & Run It (Copy-Paste Prompt)
+
+Using **Claude Code, Cursor, Antigravity, Windsurf, or Codex**? Just paste this into your AI chat:
+
+```text
+Install https://github.com/XXXKILICXXX/repoxray following its AI_SETUP.md (zero dependencies), run `repoxray . --llm-map` to map this repository, and generate an interactive `repoxray.html` architecture graph for me.
+```
+
+> Dedicated machine-readable guides included: [`llms.txt`](llms.txt) and [`AI_SETUP.md`](AI_SETUP.md).
+
+### Install Manually
 
 ```bash
 pip install git+https://github.com/XXXKILICXXX/repoxray.git

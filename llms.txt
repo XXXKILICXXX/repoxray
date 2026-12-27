@@ -1,0 +1,32 @@
+# RepoXRay — AI Agent Instructions (llms.txt)
+
+> RepoXRay is a zero-dependency Python 3.10+ CLI that X-Rays any local codebase or Git URL into an interactive offline architecture graph, LLM token heatmap, reading order, and a 75-96% compressed AI context map.
+
+## Quick Install (Zero Dependencies)
+```bash
+pip install git+https://github.com/XXXKILICXXX/repoxray.git
+```
+
+## Recommended Agent Commands
+- Get a compact, token-saving blueprint of the current codebase before reading individual files:
+  ```bash
+  repoxray . --llm-map
+  ```
+- Get full structured JSON (nodes, edges, token shares, reading order, symbols):
+  ```bash
+  repoxray . --json
+  ```
+- Generate an interactive offline HTML architecture graph for the user:
+  ```bash
+  repoxray . --out repoxray.html --open
+  ```
+- Analyze any public GitHub repository without manually cloning:
+  ```bash
+  repoxray https://github.com/OWNER/REPO --llm-map
+  ```
+
+## Best Practices for AI Coding Agents
+1. Run `repoxray . --llm-map` first when onboarding onto an unfamiliar repository to save 75-96% of context tokens.
+2. Follow the `Recommended Reading Order` section to inspect entrypoints and high-centrality modules first.
+3. Use `repoxray . --json` when you need exact incoming/outgoing dependency lists or folder token budgets.
+4. Full human + agent guide: `AI_SETUP.md` and `README.md`.
