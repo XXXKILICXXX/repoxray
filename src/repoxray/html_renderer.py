@@ -417,11 +417,10 @@ def render_html(report: dict[str, Any]) -> str:
   <div class="spacer"></div>
 
   <div class="cmd-group">
-    <select id="modelSelect" title="LLM Model &amp; Context Window">
-      <option value="200000|3.0">Claude Sonnet (200K · $3/1M)</option>
-      <option value="200000|15.0">Claude Opus (200K · $15/1M)</option>
-      <option value="128000|2.5">GPT-4o (128K · $2.5/1M)</option>
-      <option value="1000000|1.25">Gemini Pro (1M · $1.25/1M)</option>
+    <select id="ctxSelect" title="Target Context Window">
+      <option value="128000">128K Context</option>
+      <option value="200000" selected>200K Context</option>
+      <option value="1000000">1M Context</option>
     </select>
     <select id="langSelect" title="Interface Language">
       <option value="auto">Auto</option>
@@ -550,7 +549,6 @@ def render_html(report: dict[str, Any]) -> str:
     <span id="stActive">0 tok</span>
     <span><span class="status-bar-track"><span class="status-bar-fill" id="stFill"></span></span> <span id="stPct">0%</span></span>
     <span id="stSaved" class="ok-txt"></span>
-    <span id="stCost"></span>
   </div>
   <div class="status-seg">
     <span id="stMap" class="ok-txt"></span>
@@ -808,9 +806,8 @@ const excluded = new Set();
 let fileQuery = "";
 let selectedId = null;
 
-function getModel() {{
-  const [limit, price] = document.getElementById("modelSelect").value.split("|").map(Number);
-  return {{ limit, price }};
+function getContextLimit() {{
+  return Number(document.getElementById("ctxSelect").value) || 200000;
 }}
 
 function buildIgnoreText() {{
@@ -1139,9 +1136,8 @@ function renderAll() {{
   const activeNodes = REPORT.nodes.filter(n => !excluded.has(n.id));
   const activeTok = activeNodes.reduce((a, b) => a + b.tokens, 0);
   const savedTok = s.total_tokens - activeTok;
-  const {{ limit, price }} = getModel();
+  const limit = getContextLimit();
   const pct = Math.min(100, (activeTok / limit) * 100);
-  const cost50 = ((activeTok / 1_000_000) * price) * 50;
 
   // Sidebar file list
   const filtered = REPORT.nodes
@@ -1190,7 +1186,6 @@ function renderAll() {{
   fill.style.width = `${{Math.max(2, pct)}}%`;
   fill.className = "status-bar-fill" + (pct > 75 ? " danger" : pct < 25 ? " ok" : "");
   document.getElementById("stSaved").textContent = savedTok > 0 ? `${{T("saved")}}: -${{fmt(savedTok)}} tok` : "";
-  document.getElementById("stCost").textContent = `${{T("session50")}}: $${{cost50.toFixed(2)}}`;
   document.getElementById("stMap").textContent = `LLM Map: ~${{fmt(s.llm_map_tokens)}} tok (-${{s.compression_pct}}%)`;
 
   if (activeTab === "treemap") drawTreemap();
@@ -1216,7 +1211,7 @@ document.getElementById("fileFilter").addEventListener("input", e => {{
 document.getElementById("resetBtn").addEventListener("click", () => {{
   excluded.clear(); fileQuery = ""; document.getElementById("fileFilter").value = ""; renderAll();
 }});
-document.getElementById("modelSelect").addEventListener("change", renderAll);
+document.getElementById("ctxSelect").addEventListener("change", renderAll);
 document.getElementById("recList").addEventListener("click", e => {{
   const btn = e.target.closest("[data-rec]");
   if (!btn) return;

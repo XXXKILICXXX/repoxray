@@ -3,12 +3,6 @@
 </p>
 
 <p align="center">
-  <a href="https://xxxkilicxxx.github.io/repoxray/">
-    <img src="https://img.shields.io/badge/LIVE_DEMO-Open_Interactive_X--Ray-38bdf8?style=for-the-badge" alt="Live Interactive Demo" />
-  </a>
-</p>
-
-<p align="center">
   <a href="https://github.com/XXXKILICXXX/repoxray/actions/workflows/ci.yml">
     <img src="https://github.com/XXXKILICXXX/repoxray/actions/workflows/ci.yml/badge.svg" alt="CI Status" />
   </a>
@@ -25,16 +19,8 @@
 </h3>
 
 <p align="center">
-  <b>RepoXRay</b> turns any local directory or public GitHub URL into a self-contained, offline <b>interactive architecture graph</b>, an <b>LLM Token Cost Heatmap</b>, a <b>"Start Here" reading order</b>, and a <b>one-click compressed AI context map</b> (75–90% fewer tokens for Claude Code, Cursor, Windsurf, Codex & Antigravity).
+  <b>RepoXRay</b> turns any local directory or public GitHub URL into a self-contained, offline <b>WizTree-style Token Treemap</b>, <b>dependency flow graph</b>, <b>auto <code>.claudeignore</code>/<code>.cursorignore</code> generator</b>, <b>native MCP server (<code>repoxray --mcp</code>)</b>, and a <b>compressed AI context map</b> (75–98% fewer tokens).
 </p>
-
----
-
-## Live Interactive Demo
-
-👉 **[Click here to open a live interactive RepoXRay generated on this repo](https://xxxkilicxxx.github.io/repoxray/)**
-
-Drag nodes, scroll to zoom, search symbols, switch between **128K / 200K / 1M** LLM context budgets, and copy the compressed AI context map in one click.
 
 ---
 

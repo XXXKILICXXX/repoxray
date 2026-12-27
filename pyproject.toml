@@ -52,7 +52,7 @@ repoxray = "repoxray.cli:main"
 repoxray-mcp = "repoxray.mcp_server:serve_mcp"
 
 [project.urls]
-Homepage = "https://xxxkilicxxx.github.io/repoxray/"
+Homepage = "https://github.com/XXXKILICXXX/repoxray"
 Repository = "https://github.com/XXXKILICXXX/repoxray"
 Issues = "https://github.com/XXXKILICXXX/repoxray/issues"
 

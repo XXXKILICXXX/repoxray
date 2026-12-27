@@ -46,6 +46,6 @@
   <text x="1124" y="172" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#a1a1aa">2,940 tok</text>
 
   <line x1="660" y1="196" x2="1124" y2="196" stroke="#27272a" stroke-width="1"/>
-  <text x="660" y="220" font-family="Consolas, monospace" font-size="12" fill="#71717a">50-Turn Est: $2.48  ->  LLM Map: $0.06</text>
-  <text x="1124" y="220" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#f97316">LIVE DEMO</text>
+  <text x="660" y="220" font-family="Consolas, monospace" font-size="12" fill="#71717a">Full Repo: 40,544 tok  ->  LLM Map: 659 tok</text>
+  <text x="1124" y="220" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#f97316">CLI + MCP</text>
 </svg>
