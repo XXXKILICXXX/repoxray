@@ -209,6 +209,9 @@ def analyze_repository(root: Path, repo_name: str | None = None, max_files: int 
     compression_pct = (
         round((1.0 - llm_map_tokens / total_tokens) * 100.0, 1) if total_tokens > 0 else 0.0
     )
+    recommendations, suggested_ignore = build_recommendations(
+        nodes, folders, total_tokens, llm_map_tokens
+    )
 
     return {
         "repo_name": name,
@@ -223,10 +226,118 @@ def analyze_repository(root: Path, repo_name: str | None = None, max_files: int 
         "languages": languages,
         "folders": folders,
         "reading_order": reading_order,
+        "recommendations": recommendations,
+        "suggested_ignore": suggested_ignore,
         "nodes": nodes,
         "edges": edges,
         "llm_map": llm_map,
     }
+
+
+def build_recommendations(
+    nodes: list[dict[str, Any]],
+    folders: list[dict[str, Any]],
+    total_tokens: int,
+    llm_map_tokens: int,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Generate actionable, repo-specific token reduction tips and ignore patterns."""
+    recs: list[dict[str, Any]] = []
+    ignore_patterns: list[str] = []
+
+    if total_tokens <= 0:
+        return recs, ignore_patterns
+
+    # 1. Generated / non-code heavy assets (HTML, JSON, lock-like data, docs)
+    non_code = [
+        n
+        for n in nodes
+        if n["language"] in ("HTML", "JSON", "YAML", "Markdown", "CSS", "SCSS")
+        and n["tokens"] >= 800
+    ]
+    if non_code:
+        non_code_tok = sum(n["tokens"] for n in non_code)
+        non_code_pct = round((non_code_tok / total_tokens) * 100.0, 1)
+        top_names = [n["id"] for n in sorted(non_code, key=lambda x: -x["tokens"])[:4]]
+        ignore_patterns.extend(top_names)
+        recs.append(
+            {
+                "id": "exclude-non-code",
+                "severity": "high" if non_code_pct >= 20 else "medium",
+                "title": "Exclude heavy generated/static files from AI context",
+                "saving_tokens": non_code_tok,
+                "saving_pct": non_code_pct,
+                "detail": (
+                    f"{len(non_code)} non-code/generated file(s) ({', '.join(top_names[:2])}) "
+                    f"consume {non_code_pct}% of your repo tokens. Add them to .claudeignore / .cursorignore."
+                ),
+                "targets": [n["id"] for n in non_code],
+            }
+        )
+
+    # 2. Monolithic / God-files (>18% of total tokens or >3500 tokens)
+    heavy_code = [
+        n
+        for n in nodes
+        if n["language"] not in ("HTML", "JSON", "YAML", "Markdown")
+        and (n["token_share"] >= 18.0 or n["tokens"] >= 3500)
+    ]
+    if heavy_code:
+        heavy_code.sort(key=lambda x: -x["tokens"])
+        top = heavy_code[0]
+        recs.append(
+            {
+                "id": "split-heavy-module",
+                "severity": "high" if top["token_share"] >= 25 else "medium",
+                "title": f"Refactor or scope-read oversized file: {top['label']}",
+                "saving_tokens": round(top["tokens"] * 0.6),
+                "saving_pct": round(top["token_share"] * 0.6, 1),
+                "detail": (
+                    f"{top['id']} alone is ~{top['tokens']:,} tokens ({top['token_share']}% of repo, {top['lines']} lines). "
+                    "Ask your AI agent to read specific line ranges or split it into focused modules."
+                ),
+                "targets": [n["id"] for n in heavy_code[:3]],
+            }
+        )
+
+    # 3. Heavy folder dominance
+    if folders and folders[0]["share"] >= 45.0 and len(folders) > 1:
+        f0 = folders[0]
+        recs.append(
+            {
+                "id": "scope-folder",
+                "severity": "medium",
+                "title": f"Scope AI prompts outside `{f0['name']}/` when not editing it",
+                "saving_tokens": f0["tokens"],
+                "saving_pct": f0["share"],
+                "detail": (
+                    f"The `{f0['name']}` folder accounts for {f0['share']}% (~{f0['tokens']:,} tokens) across {f0['files']} file(s). "
+                    "Restricting agent context to active working folders cuts prompt cost dramatically."
+                ),
+                "targets": [n["id"] for n in nodes if n["folder"] == f0["name"]],
+            }
+        )
+
+    # 4. Compressed LLM Map strategy (always actionable)
+    map_save = max(0, total_tokens - llm_map_tokens)
+    map_pct = round((map_save / total_tokens) * 100.0, 1)
+    recs.append(
+        {
+            "id": "use-llm-map",
+            "severity": "tip",
+            "title": "Start every new AI chat with RepoXRay's Compressed LLM Map",
+            "saving_tokens": map_save,
+            "saving_pct": map_pct,
+            "detail": (
+                f"Instead of indexing ~{total_tokens:,} raw tokens, paste `repoxray . --llm-map` (~{llm_map_tokens:,} tokens, -{map_pct}%). "
+                "Let the agent open only the 1-2 files it actually needs to edit."
+            ),
+            "targets": [],
+        }
+    )
+
+    # Deduplicate ignore patterns
+    ignore_patterns = list(dict.fromkeys(ignore_patterns))
+    return recs, ignore_patterns
 
 
 def build_llm_map(
