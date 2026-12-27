@@ -1,0 +1,134 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="RepoXRay banner" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://xxxkilicxxx.github.io/repoxray/">
+    <img src="https://img.shields.io/badge/LIVE_DEMO-Open_Interactive_X--Ray-38bdf8?style=for-the-badge" alt="Live Interactive Demo" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/XXXKILICXXX/repoxray/actions/workflows/ci.yml">
+    <img src="https://github.com/XXXKILICXXX/repoxray/actions/workflows/ci.yml/badge.svg" alt="CI Status" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" />
+  </a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-3776ab.svg" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/dependencies-0-10b981.svg" alt="Zero Dependencies" />
+  <img src="https://img.shields.io/badge/OS-Windows%20%7C%20macOS%20%7C%20Linux-6366f1.svg" alt="Cross Platform" />
+</p>
+
+<h3 align="center">
+  Understand any GitHub repo — and see what's eating your LLM context window — in 2 seconds.
+</h3>
+
+<p align="center">
+  <b>RepoXRay</b> turns any local directory or public GitHub URL into a self-contained, offline <b>interactive architecture graph</b>, an <b>LLM Token Cost Heatmap</b>, a <b>"Start Here" reading order</b>, and a <b>one-click compressed AI context map</b> (75–90% fewer tokens for Claude Code, Cursor, Windsurf, Codex & Antigravity).
+</p>
+
+---
+
+## Live Interactive Demo
+
+👉 **[Click here to open a live interactive RepoXRay generated on this repo](https://xxxkilicxxx.github.io/repoxray/)**
+
+Drag nodes, scroll to zoom, search symbols, switch between **128K / 200K / 1M** LLM context budgets, and copy the compressed AI context map in one click.
+
+---
+
+## Why RepoXRay?
+
+| Pain Point | Traditional Way | **With `repoxray`** |
+| :--- | :--- | :--- |
+| **"Where do I start reading this repo?"** | Manually click through 40 folders | **Smart "Start Here" reading order** ranked by entrypoints & centrality |
+| **"What imports what?"** | `grep` across files and draw in your head | **Interactive force-directed dependency graph** (offline single HTML) |
+| **"Why did my AI coding agent hit its token limit?"** | Guess which folder is huge | **Folder & file LLM Token Heatmap** + `128K / 200K / 1M` budget bar |
+| **"Pasting the whole repo burns my quota"** | Dump raw files into prompt | **`--llm-map` compressed signatures + edges** (typically **75–90% smaller**) |
+| **"Requires heavy setup & API keys"** | Install Node/Docker + pay OpenAI | **Pure Python stdlib · 0 dependencies · 0 API keys · runs offline** |
+
+---
+
+## Quick Start (10 Seconds)
+
+### Install
+
+```bash
+pip install git+https://github.com/XXXKILICXXX/repoxray.git
+```
+
+### Run on Any Local Repo or GitHub URL
+
+```bash
+# X-Ray the current folder and open the interactive graph in your browser
+repoxray . --open
+
+# X-Ray any public GitHub repository directly (auto shallow-clone + cleanup)
+repoxray https://github.com/psf/requests --open
+
+# Print a compressed AI context map straight to stdout (pipe into clipboard or an LLM)
+repoxray . --llm-map
+
+# Export full machine-readable JSON (great for CI, dashboards, or MCP tools)
+repoxray . --json > report.json
+```
+
+---
+
+## What's Inside the Output?
+
+1. **Interactive Architecture Graph (Zero-CDN Offline HTML)**
+   - Drag nodes, zoom/pan, search by filename, language, class, or function.
+   - Click any file to inspect **Incoming dependencies (Imported By)**, **Outgoing internal imports**, **Classes**, **Functions**, and **Token share**.
+2. **LLM Context Budget Simulator & Token Heatmap**
+   - Instantly see what percentage of a **128K**, **200K**, or **1M** token context window the repo consumes — and which folders are the heaviest.
+3. **Smart "Start Here" Reading Order**
+   - Automatically identifies `README.md`, entrypoints (`main.py`, `cli.py`, `index.ts`, `main.go`, `main.rs`), and the most-imported core modules.
+4. **One-Click Compressed AI Context Map (`--llm-map`)**
+   - Generates a high-signal Markdown blueprint of file paths, classes, functions, and internal dependency edges that fits comfortably in any AI coding assistant prompt.
+
+---
+
+## Multi-Language Support
+
+- **Python** (native `ast` parser — classes, functions, sync/async defs, relative & absolute imports, `__main__` detection)
+- **JavaScript / TypeScript / JSX / TSX** (`import` / `require`, classes, functions, arrow exports)
+- **Go**, **Rust**, **Java**, **Kotlin**, **C#**, **C / C++**, **Ruby**, **PHP**, **Swift**, **Shell**, **SQL**, **HTML/CSS/JSON/YAML/TOML/Markdown**
+
+---
+
+## CLI Reference
+
+```text
+usage: repoxray [-h] [-o OUT] [--llm-map] [--json] [--open] [--max-files MAX_FILES] [-v] [target]
+
+positional arguments:
+  target                Local directory path or public Git URL (default: current directory).
+
+options:
+  -o, --out OUT         Output HTML file path (default: repoxray.html).
+  --llm-map             Print the compressed AI context map to stdout.
+  --json                Print full analysis report as JSON to stdout.
+  --open                Open the generated HTML X-Ray in your default browser.
+  --max-files N         Maximum source files to scan (default: 800).
+  -v, --version         Show program version.
+```
+
+---
+
+## Development
+
+```bash
+git clone https://github.com/XXXKILICXXX/repoxray.git
+cd repoxray
+pip install -e ".[dev]"
+ruff check src tests
+pytest -v
+```
+
+---
+
+## License
+
+MIT © [XXXKILICXXX](https://github.com/XXXKILICXXX) — Contributions, language parsers, and PRs are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md).

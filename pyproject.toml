@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repoxray"
+version = "1.0.0"
+description = "X-Ray any codebase in 2 seconds: interactive architecture graph, LLM token heatmap, smart reading order, and compressed AI context map. Zero dependencies, zero API keys."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "XXXKILICXXX" }
+]
+keywords = [
+    "codebase",
+    "architecture",
+    "llm",
+    "token-counter",
+    "context-window",
+    "developer-tools",
+    "static-analysis",
+    "dependency-graph",
+    "ai-coding",
+    "claude-code",
+    "cursor",
+    "visualization",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Documentation",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+repoxray = "repoxray.cli:main"
+
+[project.urls]
+Homepage = "https://xxxkilicxxx.github.io/repoxray/"
+Repository = "https://github.com/XXXKILICXXX/repoxray"
+Issues = "https://github.com/XXXKILICXXX/repoxray/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]
