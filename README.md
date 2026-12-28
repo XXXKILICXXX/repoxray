@@ -68,7 +68,30 @@ repoxray . --llm-map
 
 # Export full machine-readable JSON (great for CI, dashboards, or MCP tools)
 repoxray . --json > report.json
+
+# Run as a native MCP stdio server (for Claude Code, Cursor, Antigravity, Windsurf)
+repoxray --mcp
 ```
+
+### MCP Server Setup
+
+Add RepoXRay to your MCP client config (`claude_desktop_config.json`, `.cursor/mcp.json`, or Antigravity MCP settings):
+
+```json
+{
+  "mcpServers": {
+    "repoxray": {
+      "command": "repoxray",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+
+Exposed MCP tools:
+- `repoxray_llm_map` — compressed architecture blueprint & symbol signatures (75–98% fewer tokens)
+- `repoxray_token_audit` — folder/file token breakdown, context budget usage, and `.claudeignore` suggestions
+- `repoxray_export_html` — generate a self-contained offline WizTree Token Treemap & dependency graph HTML report
 
 ---
 
@@ -97,7 +120,7 @@ repoxray . --json > report.json
 ## CLI Reference
 
 ```text
-usage: repoxray [-h] [-o OUT] [--llm-map] [--json] [--open] [--max-files MAX_FILES] [-v] [target]
+usage: repoxray [-h] [-o OUT] [--llm-map] [--json] [--mcp] [--open] [--max-files MAX_FILES] [-v] [target]
 
 positional arguments:
   target                Local directory path or public Git URL (default: current directory).
@@ -106,6 +129,7 @@ options:
   -o, --out OUT         Output HTML file path (default: repoxray.html).
   --llm-map             Print the compressed AI context map to stdout.
   --json                Print full analysis report as JSON to stdout.
+  --mcp                 Run RepoXRay as a native MCP stdio server (JSON-RPC 2.0).
   --open                Open the generated HTML X-Ray in your default browser.
   --max-files N         Maximum source files to scan (default: 800).
   -v, --version         Show program version.
