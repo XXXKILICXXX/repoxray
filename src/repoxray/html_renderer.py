@@ -516,13 +516,13 @@ def render_html(report: dict[str, Any]) -> str:
       <div class="scroll-pane" style="max-width:920px">
         <div class="sec-title" data-i18n="ideIntro">Connect RepoXRay Directly to Your AI Coding IDE (Zero Dependencies)</div>
         <p style="color:var(--muted);margin:0 0 12px" data-i18n="ideDesc">
-          Install once and let Claude Desktop, Cursor, Windsurf, or Claude Code call repoxray_llm_map and repoxray_token_audit natively via MCP.
+          Install once and let Claude Desktop, Cursor, Antigravity, Windsurf, or Claude Code call repoxray_llm_map and repoxray_token_audit natively via MCP.
         </p>
 
         <div class="sec-title">1. Install CLI + MCP Server</div>
         <pre class="code" id="cmdInstall">pip install git+https://github.com/XXXKILICXXX/repoxray.git</pre>
 
-        <div class="sec-title">2. Claude Desktop / Cursor / Windsurf (mcp.json)</div>
+        <div class="sec-title">2. Claude Desktop / Cursor / Windsurf / Antigravity (mcp.json)</div>
         <div style="margin-bottom:6px"><button class="btn btn-accent" id="copyMcpBtn" data-i18n="copyMcp">Copy mcp.json</button></div>
         <pre class="code" id="mcpJsonBox">{{
   "mcpServers": {{
@@ -582,7 +582,7 @@ const I18N = {{
     copyMcp: "Copy mcp.json",
     copyPrompt: "Copy Prompt",
     ideIntro: "Connect RepoXRay Directly to Your AI Coding IDE (Zero Dependencies)",
-    ideDesc: "Install once and let Claude Desktop, Cursor, Windsurf, or Claude Code call repoxray_llm_map and repoxray_token_audit natively via MCP.",
+    ideDesc: "Install once and let Claude Desktop, Cursor, Antigravity, Windsurf, or Claude Code call repoxray_llm_map and repoxray_token_audit natively via MCP.",
     clickExclude: "Click block to exclude/include from AI context",
     scanning: "Scanning...",
     simulate: "Simulate",
@@ -610,7 +610,7 @@ const I18N = {{
     copyMcp: "mcp.json Kopyala",
     copyPrompt: "Promptu Kopyala",
     ideIntro: "RepoXRay'i Yapay Zeka IDE'lerine Doğrudan Bağla (0 Bağımlılık)",
-    ideDesc: "Tek komutla kur; Claude Desktop, Cursor, Windsurf veya Claude Code doğrudan repoxray_llm_map ve repoxray_token_audit MCP araçlarını kullansın.",
+    ideDesc: "Tek komutla kur; Claude Desktop, Cursor, Antigravity, Windsurf veya Claude Code doğrudan repoxray_llm_map ve repoxray_token_audit MCP araçlarını kullansın.",
     clickExclude: "Bağlamdan çıkarmak/eklemek için bloğa tıkla",
     scanning: "Taranıyor...",
     simulate: "Simüle Et",
@@ -638,7 +638,7 @@ const I18N = {{
     copyMcp: "mcp.json kopieren",
     copyPrompt: "Prompt kopieren",
     ideIntro: "RepoXRay direkt mit deiner AI-IDE verbinden (0 Abhängigkeiten)",
-    ideDesc: "Einmal installieren und Claude Desktop, Cursor, Windsurf oder Claude Code nativ über MCP verbinden.",
+    ideDesc: "Einmal installieren und Claude Desktop, Cursor, Antigravity, Windsurf oder Claude Code nativ über MCP verbinden.",
     clickExclude: "Klicken zum Ausschließen/Einbeziehen",
     scanning: "Scanne...",
     simulate: "Simulieren",
@@ -666,7 +666,7 @@ const I18N = {{
     copyMcp: "Copiar mcp.json",
     copyPrompt: "Copiar Prompt",
     ideIntro: "Conecta RepoXRay directamente a tu IDE de IA (0 dependencias)",
-    ideDesc: "Instala una vez y conecta Claude Desktop, Cursor, Windsurf o Claude Code vía MCP.",
+    ideDesc: "Instala una vez y conecta Claude Desktop, Cursor, Antigravity, Windsurf o Claude Code vía MCP.",
     clickExclude: "Haz clic en el bloque para excluir/incluir",
     scanning: "Escaneando...",
     simulate: "Simular",
@@ -694,7 +694,7 @@ const I18N = {{
     copyMcp: "Copier mcp.json",
     copyPrompt: "Copier Prompt",
     ideIntro: "Connectez RepoXRay à votre IDE IA (0 dépendance)",
-    ideDesc: "Installez une fois pour connecter Claude Desktop, Cursor, Windsurf ou Claude Code via MCP.",
+    ideDesc: "Installez une fois pour connecter Claude Desktop, Cursor, Antigravity, Windsurf ou Claude Code via MCP.",
     clickExclude: "Cliquez sur un bloc pour exclure/inclure",
     scanning: "Analyse...",
     simulate: "Simuler",
@@ -722,7 +722,7 @@ const I18N = {{
     copyMcp: "mcp.jsonをコピー",
     copyPrompt: "プロンプトをコピー",
     ideIntro: "RepoXRayをAI IDEに直接接続（依存関係ゼロ）",
-    ideDesc: "Claude Desktop、Cursor、Windsurf、Claude CodeからMCP経由で利用できます。",
+    ideDesc: "Claude Desktop、Cursor、Antigravity、Windsurf、Claude CodeからMCP経由で利用できます。",
     clickExclude: "ブロックをクリックして除外/含める",
     scanning: "スキャン中...",
     simulate: "シミュレート",

@@ -1,6 +1,6 @@
 # AI Agent Setup & Usage Guide (`AI_SETUP.md`)
 
-This guide is designed for **AI coding agents** (Claude Code, Cursor, Windsurf, Codex, Copilot, Gemini CLI) installing or using **RepoXRay** on behalf of a developer.
+This guide is designed for **AI coding agents** (Claude Code, Cursor, Antigravity, Windsurf, Codex, Copilot, Gemini CLI) installing or using **RepoXRay** on behalf of a developer.
 
 ## 1. Prerequisites
 - Python `3.10+` (`python --version` or `python3 --version` or `py -3 --version` on Windows)

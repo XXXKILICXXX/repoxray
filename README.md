@@ -40,7 +40,7 @@
 
 ### 🤖 Let Your AI Agent Install & Run It (Copy-Paste Prompt)
 
-Using **Claude Code, Cursor, Windsurf, or Codex**? Just paste this into your AI chat:
+Using **Claude Code, Cursor, Antigravity, Windsurf, or Codex**? Just paste this into your AI chat:
 
 ```text
 Install https://github.com/XXXKILICXXX/repoxray following its AI_SETUP.md (zero dependencies), run `repoxray . --llm-map` to map this repository, and generate an interactive `repoxray.html` architecture graph for me.
@@ -69,13 +69,13 @@ repoxray . --llm-map
 # Export full machine-readable JSON (great for CI, dashboards, or MCP tools)
 repoxray . --json > report.json
 
-# Run as a native MCP stdio server (for Claude Code, Cursor, Windsurf)
+# Run as a native MCP stdio server (for Claude Code, Cursor, Antigravity, Windsurf)
 repoxray --mcp
 ```
 
 ### MCP Server Setup
 
-Add RepoXRay to your MCP client config (`claude_desktop_config.json`, `.cursor/mcp.json`, or Windsurf MCP settings):
+Add RepoXRay to your MCP client config (`claude_desktop_config.json`, `.cursor/mcp.json`, or Antigravity MCP settings):
 
 ```json
 {
