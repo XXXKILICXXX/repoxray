@@ -76,7 +76,13 @@ repoxray --mcp
 
 ### MCP Server Setup
 
-Add RepoXRay to your MCP client config (`claude_desktop_config.json`, `.cursor/mcp.json`, or Antigravity MCP settings):
+**Claude Code (one command):**
+
+```bash
+claude mcp add repoxray -- repoxray --mcp
+```
+
+**Claude Desktop / Cursor / Windsurf / Antigravity (`mcp.json`):**
 
 ```json
 {
@@ -93,6 +99,7 @@ Exposed MCP tools:
 - `repoxray_llm_map` — compressed architecture blueprint & symbol signatures (75–98% fewer tokens)
 - `repoxray_token_audit` — folder/file token breakdown, context budget usage, and `.claudeignore` suggestions
 - `repoxray_export_html` — generate a self-contained offline WizTree Token Treemap & dependency graph HTML report
+- `repoxray_blast_radius` — direct & transitive reverse-dependency impact for target files or current `git status` changes
 
 ---
 
@@ -131,6 +138,8 @@ options:
   --llm-map             Print the compressed AI context map to stdout.
   --json                Print full analysis report as JSON to stdout.
   --mcp                 Run RepoXRay as a native MCP stdio server (JSON-RPC 2.0).
+  --blast-radius [FILE ...]
+                        Compute reverse-dependency impact for given files (or git status).
   --open                Open the generated HTML X-Ray in your default browser.
   --max-files N         Maximum source files to scan (default: 800).
   -v, --version         Show program version.

@@ -376,3 +376,99 @@ def build_llm_map(
         lines.append(" | ".join(parts))
 
     return "\n".join(lines) + "\n"
+
+
+def _detect_git_changed_files(root: Path) -> list[str]:
+    """Return relative POSIX paths of modified/staged files in a git repository."""
+    import subprocess
+
+    changed: list[str] = []
+    try:
+        proc = subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=str(root),
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        if proc.returncode == 0:
+            for line in proc.stdout.splitlines():
+                if len(line) >= 4:
+                    rel = line[3:].strip().strip('"').replace("\\", "/")
+                    if " -> " in rel:
+                        rel = rel.split(" -> ", 1)[1].strip()
+                    if rel:
+                        changed.append(rel)
+    except OSError:
+        return []
+    return list(dict.fromkeys(changed))
+
+
+def compute_blast_radius(
+    report: dict[str, Any],
+    targets: list[str] | None = None,
+    root: Path | None = None,
+) -> dict[str, Any]:
+    """Compute direct and transitive reverse-dependency impact for target files (or git diff)."""
+    nodes_by_id = {n["id"]: n for n in report["nodes"]}
+    importers: dict[str, list[str]] = defaultdict(list)
+    for e in report["edges"]:
+        importers[e["target"]].append(e["source"])
+
+    raw_targets = [t.replace("\\", "/").lstrip("./") for t in (targets or []) if t.strip()]
+    source_mode = "explicit"
+    if not raw_targets and root is not None:
+        raw_targets = _detect_git_changed_files(root)
+        source_mode = "git_status"
+
+    matched_targets = [t for t in raw_targets if t in nodes_by_id]
+    unmatched_targets = [t for t in raw_targets if t not in nodes_by_id]
+
+    direct: set[str] = set()
+    transitive: set[str] = set()
+    visited: set[str] = set(matched_targets)
+    frontier: list[tuple[str, int]] = [(t, 0) for t in matched_targets]
+
+    while frontier:
+        curr, depth = frontier.pop(0)
+        for imp in importers.get(curr, []):
+            if imp in visited:
+                continue
+            visited.add(imp)
+            if depth == 0:
+                direct.add(imp)
+            else:
+                transitive.add(imp)
+            frontier.append((imp, depth + 1))
+
+    affected_ids = matched_targets + sorted(direct) + sorted(transitive)
+    affected_tokens = sum(nodes_by_id[nid]["tokens"] for nid in affected_ids if nid in nodes_by_id)
+    total_tokens = report["summary"]["total_tokens"]
+    share_pct = round((affected_tokens / total_tokens) * 100.0, 1) if total_tokens else 0.0
+
+    impact_count = len(direct) + len(transitive)
+    if impact_count >= 10 or share_pct >= 35.0:
+        risk = "high"
+    elif impact_count >= 3 or share_pct >= 12.0:
+        risk = "medium"
+    else:
+        risk = "low"
+
+    return {
+        "repo_name": report["repo_name"],
+        "source_mode": source_mode,
+        "targets": matched_targets,
+        "unmatched_targets": unmatched_targets,
+        "direct_dependents": sorted(direct),
+        "transitive_dependents": sorted(transitive),
+        "total_affected_files": len(affected_ids),
+        "affected_tokens": affected_tokens,
+        "repo_token_share_pct": share_pct,
+        "risk": risk,
+        "recommended_files_to_read": [
+            {"path": nid, "tokens": nodes_by_id[nid]["tokens"], "language": nodes_by_id[nid]["language"]}
+            for nid in affected_ids
+            if nid in nodes_by_id
+        ],
+    }

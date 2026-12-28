@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
-from .analyzer import analyze_repository
+from .analyzer import analyze_repository, compute_blast_radius
 from .html_renderer import render_html
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -49,6 +49,22 @@ TOOLS: list[dict[str, Any]] = [
             "properties": {
                 "path": {"type": "string", "default": "."},
                 "out_path": {"type": "string", "default": "repoxray.html"},
+                "max_files": {"type": "integer", "default": 800},
+            },
+        },
+    },
+    {
+        "name": "repoxray_blast_radius",
+        "description": "Compute direct and transitive reverse-dependency impact (blast radius) for given files or current git changes.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "path": {"type": "string", "default": "."},
+                "targets": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Relative file paths to inspect. Omit to auto-detect modified files from git status.",
+                },
                 "max_files": {"type": "integer", "default": 800},
             },
         },
@@ -101,6 +117,11 @@ def _handle_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
                 }
             ]
         }
+
+    if name == "repoxray_blast_radius":
+        targets = args.get("targets") or []
+        impact = compute_blast_radius(report, targets=targets, root=target)
+        return {"content": [{"type": "text", "text": json.dumps(impact, ensure_ascii=False, indent=2)}]}
 
     return {"isError": True, "content": [{"type": "text", "text": f"Unknown tool: {name}"}]}
 

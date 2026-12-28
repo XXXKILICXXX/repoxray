@@ -12,7 +12,7 @@ import webbrowser
 from pathlib import Path
 
 from . import __version__
-from .analyzer import analyze_repository
+from .analyzer import analyze_repository, compute_blast_radius
 from .html_renderer import render_html
 from .mcp_server import serve_mcp
 
@@ -80,6 +80,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Run as a Model Context Protocol (MCP) stdio server for Claude Desktop, Cursor, Antigravity & Windsurf.",
     )
     parser.add_argument(
+        "--blast-radius",
+        nargs="*",
+        metavar="FILE",
+        help="Compute reverse-dependency impact (blast radius) for given files, or auto-detect from git status when omitted.",
+    )
+    parser.add_argument(
         "-v",
         "--version",
         action="version",
@@ -108,6 +114,11 @@ def main(argv: list[str] | None = None) -> int:
             repo_name = target_path.name
 
         report = analyze_repository(target_path, repo_name=repo_name, max_files=args.max_files)
+
+        if args.blast_radius is not None:
+            impact = compute_blast_radius(report, targets=args.blast_radius, root=target_path)
+            print(json.dumps(impact, ensure_ascii=False, indent=2))
+            return 0
 
         if args.as_json:
             print(json.dumps(report, ensure_ascii=False, indent=2))

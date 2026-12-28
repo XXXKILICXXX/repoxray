@@ -87,7 +87,7 @@ def test_mcp_server_protocol(tmp_path: Path) -> None:
 
     tools = dispatch_mcp({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
     assert tools is not None
-    assert len(tools["result"]["tools"]) == 3
+    assert len(tools["result"]["tools"]) == 4
 
     call = dispatch_mcp(
         {
@@ -99,3 +99,19 @@ def test_mcp_server_protocol(tmp_path: Path) -> None:
     )
     assert call is not None
     assert "src/app.py" in call["result"]["content"][0]["text"]
+
+    blast = dispatch_mcp(
+        {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "tools/call",
+            "params": {
+                "name": "repoxray_blast_radius",
+                "arguments": {"path": str(repo), "targets": ["src/utils.py"]},
+            },
+        }
+    )
+    assert blast is not None
+    blast_data = json.loads(blast["result"]["content"][0]["text"])
+    assert "src/app.py" in blast_data["direct_dependents"]
+    assert blast_data["total_affected_files"] >= 2
