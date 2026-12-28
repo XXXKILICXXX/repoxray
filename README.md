@@ -12,6 +12,7 @@
   <img src="https://img.shields.io/badge/python-3.10%2B-3776ab.svg" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/dependencies-0-10b981.svg" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/OS-Windows%20%7C%20macOS%20%7C%20Linux-6366f1.svg" alt="Cross Platform" />
+  <a href="https://www.tensorblock.co/mcp/servers/github-xxxkilicxxx-repoxray-8dd6d54d"><img src="https://mcp-index.tensorblock.co/v1/servers/github-xxxkilicxxx-repoxray-8dd6d54d/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 <h3 align="center">
