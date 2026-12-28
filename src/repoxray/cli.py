@@ -77,7 +77,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--mcp",
         action="store_true",
-        help="Run as a Model Context Protocol (MCP) stdio server for Claude Desktop, Cursor, Antigravity & Windsurf.",
+        help="Run as a Model Context Protocol (MCP) stdio server for Claude Desktop, Cursor & Windsurf.",
     )
     parser.add_argument(
         "-v",
